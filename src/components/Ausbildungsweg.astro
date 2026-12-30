@@ -7,21 +7,61 @@ const alter = (id: string) => (gruppen.find((g) => g.id === id)?.data.alter ?? '
   .replace(/^(U\d+) und jünger$/, 'bis $1').split(' / ').reverse().join(' / ');
 
 const stationen = [
-  { id: 'bambini', k: 'G', name: 'Bambini', x: 66, y: 316, r: 24 },
-  { id: 'f-junioren', k: 'F', name: 'F-Jugend', x: 160, y: 272, r: 26 },
-  { id: 'e-junioren', k: 'E', name: 'E-Jugend', x: 254, y: 304, r: 28 },
-  { id: 'd-junioren', k: 'D', name: 'D-Jugend', x: 450, y: 252, r: 32 },
-  { id: 'c-junioren', k: 'C', name: 'C-Jugend', x: 750, y: 206, r: 35 },
-  { id: 'b-junioren', k: 'B', name: 'B-Jugend', x: 936, y: 236, r: 37 },
-  { id: 'a-junioren', k: 'A', name: 'A-Jugend', x: 1044, y: 190, r: 39 },
+  { id: 'bambini', k: 'G', name: 'Bambini', x: 80, y: 236, r: 26 },
+  { id: 'f-junioren', k: 'F', name: 'F-Jugend', x: 233, y: 196, r: 28 },
+  { id: 'e-junioren', k: 'E', name: 'E-Jugend', x: 386, y: 224, r: 30 },
+  { id: 'd-junioren', k: 'D', name: 'D-Jugend', x: 539, y: 176, r: 32 },
+  { id: 'c-junioren', k: 'C', name: 'C-Jugend', x: 692, y: 198, r: 34 },
+  { id: 'b-junioren', k: 'B', name: 'B-Jugend', x: 845, y: 146, r: 36 },
+  { id: 'a-junioren', k: 'A', name: 'A-Jugend', x: 998, y: 172, r: 38 },
 ];
 const ziel = { x: 1142, y: 92 };
 
+// Trainingsanteile: Kurven aus Abbildung 1 bei Pietzonka/Hohmann (Leistungssport 4/2020) abgelesen
+// und auf 100 % umgerechnet. Schematisch, keine Messwerte. [x, Spielen, Üben, andere Sportarten]
+const anteile = [
+  [0, 183, 35, 270], [80, 303, 15, 260], [135, 243, 90, 245], [196, 165, 150, 210], [233, 145, 178, 178],
+  [321, 133, 203, 118], [386, 140, 206, 90], [489, 190, 189, 45], [557, 233, 172, 35], [628, 305, 156, 30],
+  [736, 339, 165, 28], [924, 305, 210, 24], [1035, 289, 235, 22], [1200, 278, 243, 20],
+].map(([x, s, u, a]) => { const g = s + u + a; return { x, s: s / g, u: u / g, a: a / g }; });
+const oben = 350, unten = 610, hoehe = unten - oben;
+// monotone Kurve: glatt, ohne Überschwingen
+const kurve = (pts: number[][]) => {
+  const st = pts.slice(1).map(([x, y], i) => (y - pts[i][1]) / (x - pts[i][0]));
+  const m = pts.map((_, i) => i === 0 ? st[0] : i === pts.length - 1 ? st[i - 1]
+    : st[i - 1] * st[i] <= 0 ? 0 : (2 * st[i - 1] * st[i]) / (st[i - 1] + st[i]));
+  return pts.slice(1).map(([x, y], i) => {
+    const [x0, y0] = pts[i], h = (x - x0) / 3;
+    return `C${x0 + h} ${y0 + m[i] * h} ${x - h} ${y - m[i + 1] * h} ${x} ${y}`;
+  }).join(' ');
+};
+const flaeche = (o: (d: typeof anteile[0]) => number, u: (d: typeof anteile[0]) => number) => {
+  const a = anteile.map((d) => [d.x, unten - o(d) * hoehe]);
+  const b = anteile.map((d) => [d.x, unten - u(d) * hoehe]).reverse();
+  return `M${a[0].join(' ')} ${kurve(a)} L${b[0].join(' ')} ${kurve(b)} Z`;
+};
+const baender = [
+  { farbe: '#F0A9B2', d: flaeche(() => 1, (d) => d.s + d.u) },
+  { farbe: '#FFFFFF', d: flaeche((d) => d.s + d.u, (d) => d.s) },
+  { farbe: '#E6CC8A', d: flaeche((d) => d.s, () => 0) },
+];
+// Mittelwerte der Stationen für die kleinen Balken auf dem Handy
+const mix = (ids: string[]) => {
+  const w = ids.map((id) => {
+    const x = stationen.find((t) => t.id === id)!.x;
+    const i = Math.max(1, anteile.findIndex((d) => d.x >= x));
+    const a = anteile[i - 1], b = anteile[i], f = (x - a.x) / (b.x - a.x);
+    return { s: a.s + (b.s - a.s) * f, u: a.u + (b.u - a.u) * f, a: a.a + (b.a - a.a) * f };
+  });
+  const m = (k: 's' | 'u' | 'a') => w.reduce((n, v) => n + v[k], 0) / w.length;
+  return [['#C9A24A', m('s')], ['#B0102A', m('u')], ['#F0A9B2', m('a')]] as [string, number][];
+};
+
 const phasen = [
-  { ids: ['bambini', 'f-junioren', 'e-junioren'], klassen: 'G · F · E', u: 'bis U10', titel: 'Ball, Mut und Freude', text: 'Ballgefühl und Spaß am Spiel stehen im Mittelpunkt. Ergebnisse sind Nebensache, Entwicklung nicht.' },
-  { ids: ['d-junioren'], klassen: 'D', u: 'U11 bis U13', titel: 'Technik zuerst', text: 'Jeder Einzelne entwickelt sich technisch weiter. Taktik kommt Schritt für Schritt dazu. Hier öffnet sich das Tor zum Leistungsbereich.' },
-  { ids: ['c-junioren'], klassen: 'C', u: 'U14 / U15', titel: 'Laune, Lektionen, Leistung', text: 'Der Schritt in den Leistungsfußball, mit bis zu vier Trainingseinheiten pro Woche. Wer sich zeigt, rückt auf.' },
-  { ids: ['b-junioren', 'a-junioren'], klassen: 'B · A', u: 'U16 bis U19', titel: 'Der Sprung zu den Herren', text: 'Technik und Taktik fügen sich zu einem Ganzen. Ziel ist der Übergang in unsere U23 und die 1. Mannschaft.' },
+  { ids: ['bambini', 'f-junioren', 'e-junioren'], klassen: 'G · F · E', u: 'bis U10', titel: 'Ball, Mut und Freude', text: 'Spielen, toben, ausprobieren. Der Ball wird zum besten Freund, und wer gewonnen hat, ist schnell vergessen.' },
+  { ids: ['d-junioren'], klassen: 'D', u: 'U11 bis U13', titel: 'Technik zuerst', text: 'Dribbeln, passen, schießen, am besten mit beiden Füßen. Danach heißt es: zusammen kombinieren.' },
+  { ids: ['c-junioren'], klassen: 'C', u: 'U14 / U15', titel: 'Laune, Lektionen, Leistung', text: 'Alles wird schneller, der Gegner kommt näher. Bis zu viermal Training pro Woche. Wer sich zeigt, rückt auf.' },
+  { ids: ['b-junioren', 'a-junioren'], klassen: 'B · A', u: 'U16 bis U19', titel: 'Der Sprung zu den Herren', text: 'Jeder findet seine Position, und aus vielen Talenten wird eine Mannschaft. Der nächste Schritt: U23 und 1. Mannschaft.' },
 ];
 
 // weiche Kurve durch alle Stationen bis ins Tor
@@ -33,19 +73,28 @@ for (let i = 0; i < p.length - 1; i++) {
 }
 ---
 <div class="weg">
-  <svg class="weg-feld" viewBox="0 0 1200 420" role="group" aria-label="Weg von den Bambini über die F-, E-, D-, C-, B- und A-Jugend bis zur U23 und 1. Mannschaft">
+  <svg class="weg-feld" viewBox="0 0 1200 628" role="group" aria-label="Weg von den Bambini über die F-, E-, D-, C-, B- und A-Jugend bis zur U23 und 1. Mannschaft. Darunter die Trainingsanteile: Bei den Jüngsten überwiegen Spielen und andere Sportarten, in der E-Jugend wird am meisten geübt, ab der D-Jugend rückt das Spielen wieder nach vorn.">
     <defs>
       <linearGradient id="weg-rasen" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7D0B1E" /><stop offset="1" stop-color="#C2213A" /></linearGradient>
       <pattern id="weg-netz" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 0H9M0 0V9" stroke="#fff" stroke-opacity=".55" stroke-width="1" /></pattern>
-      <clipPath id="weg-rand"><rect width="1200" height="420" rx="16" /></clipPath>
+      <clipPath id="weg-rand"><rect width="1200" height="628" rx="16" /></clipPath>
     </defs>
     <g clip-path="url(#weg-rand)" aria-hidden="true">
-      <rect width="1200" height="420" fill="url(#weg-rasen)" />
-      {[0, 2, 4, 6].map((i) => <rect x={i * 150} width="150" height="420" fill="#fff" opacity=".035" />)}
+      <rect width="1200" height="628" fill="url(#weg-rasen)" />
+      {[0, 2, 4, 6].map((i) => <rect x={i * 150} width="150" height="350" fill="#fff" opacity=".035" />)}
       <g fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2.5">
-        <path d="M970 18H18V402H1182V130" />
-        <path d="M600 18V402" /><circle cx="600" cy="210" r="78" />
-        <path d="M18 110H128V310H18" />
+        <path d="M970 18H18V350M600 18V350M1182 130V350" /><circle cx="600" cy="184" r="78" />
+        <path d="M18 84H128V284H18" />
+      </g>
+      {baender.map((b) => <path d={b.d} fill={b.farbe} />)}
+      <rect y={unten} width="1200" height="18" fill="#E6CC8A" />
+      {stationen.map((t) => <path d={`M${t.x} ${t.y + t.r + 56}V628`} stroke="#2A2420" stroke-opacity=".28" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" />)}
+      <g class="weg-band">
+        <text x="24" y="394" stroke="#F0A9B2">Andere Sportarten</text>
+        <text x="386" y="482" text-anchor="middle" stroke="#fff">Üben</text>
+        <text x="157" y="570" text-anchor="middle" stroke="#E6CC8A">Spielen</text>
+        <text x="768" y="545" text-anchor="middle" stroke="#E6CC8A">Spielen</text>
+        <text x="1090" y="425" text-anchor="middle" stroke="#fff">Üben</text>
       </g>
       <path d={weg} fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-dasharray="3 13" stroke-linecap="round" />
       <path class="weg-linie" d={weg} fill="none" stroke="#E6CC8A" stroke-width="6" stroke-linecap="round" />
@@ -70,6 +119,8 @@ for (let i = 0; i < p.length - 1; i++) {
     </g>
   </svg>
 
+  <p class="weg-legende small" aria-hidden="true"><span><i style="background:#C9A24A"></i>Spielen</span><span><i style="background:#B0102A"></i>Üben</span><span><i style="background:#F0A9B2"></i>Andere Sportarten</span></p>
+
   <ol class="weg-phasen">
     {phasen.map((ph) => (
       <li>
@@ -78,6 +129,7 @@ for (let i = 0; i < p.length - 1; i++) {
           <h3 class="weg-titel"><span>{ph.klassen}</span> <small>{ph.u}</small></h3>
           <strong>{ph.titel}</strong>
           <p class="small muted">{ph.text}</p>
+          <div class="weg-mix" aria-hidden="true">{mix(ph.ids).map(([f, w]) => <i style={`background:${f};flex:${w.toFixed(3)}`} />)}</div>
           <div class="weg-links">{ph.ids.map((id) => <a href={`/mannschaften/${id}`}>{stationen.find((s) => s.id === id)!.name} <span>{alter(id)}</span></a>)}</div>
         </div>
       </li>
@@ -87,6 +139,7 @@ for (let i = 0; i < p.length - 1; i++) {
       <a class="box-rot" href="/mannschaften/1-mannschaft"><strong>Ziel: U23 &amp; 1. Mannschaft</strong></a>
     </li>
   </ol>
+  <p class="small muted">So verändert sich das Training mit dem Alter, vereinfacht dargestellt nach <a href="https://leistungssport.net/fileadmin/user_upload/lsp20_04_Pietzonka_Hohmann_Ergaenzung_Lit.pdf" rel="noopener">Pietzonka und Hohmann, Leistungssport 4/2020</a>.</p>
 </div>
 
 <style>
@@ -98,17 +151,22 @@ for (let i = 0; i < p.length - 1; i++) {
   .weg-name { font-family: var(--sans); font-weight: 600; font-size: 17px; fill: #fff; }
   .weg-u { font-family: var(--sans); font-weight: 500; font-size: 15px; fill: #E6CC8A; }
   .weg-ziel { font-family: var(--display); font-weight: 700; font-size: 25px; fill: #fff; }
+  .weg-band { font-family: var(--display); font-weight: 700; font-size: 30px; fill: #2A2420; paint-order: stroke; stroke-width: 14px; stroke-linejoin: round; }
   .weg-ball { pointer-events: none; }
   .weg-phasen { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
   .weg-phasen li { display: flex; }
   .weg-phasen .card { flex: 1; border-top: 3px solid var(--gold); }
   .weg-titel { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; font-family: var(--display); font-weight: 800; font-size: 34px; color: var(--rot); }
   .weg-titel small { font-size: 22px; font-weight: 700; color: var(--gold-text); }
-  .weg-links { display: none; }
+  .weg-links, .weg-mix, .weg-legende { display: none; }
   .weg-punkte, .weg-ende { display: none !important; }
 
   @media (max-width: 899px) {
     .weg-feld { display: none; }
+    .weg-mix { display: flex; height: 14px; border-radius: 7px; overflow: hidden; margin-top: 8px; }
+    .weg-legende { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+    .weg-legende span { display: inline-flex; align-items: center; gap: 6px; }
+    .weg-legende i { width: 14px; height: 14px; border-radius: 4px; }
     .weg-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
     .weg-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid var(--linie); border-radius: 999px; font-size: 14px; font-weight: 600; }
     .weg-links span { color: var(--text-2); font-weight: 400; }
