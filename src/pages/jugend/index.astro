@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
+import Ausbildungsweg from '../../components/Ausbildungsweg.astro';
 import { getCollection } from 'astro:content';
 const jugend = (await getCollection('gruppen')).filter((g) => g.data.bereich === 'Jugend').sort((a, b) => a.data.reihenfolge - b.data.reihenfolge);
 ---
@@ -30,12 +31,7 @@ const jugend = (await getCollection('gruppen')).filter((g) => g.data.bereich ===
         <span class="eyebrow">Von den Bambini bis zu den Herren</span>
         <h2>Der Weg durch unsere Jugend</h2>
       </div>
-      <div class="grid">
-        <div class="card stack" style="gap:6px"><span class="eyebrow">Bambini bis E-Jugend</span><h3>Ball, Mut und Freude</h3><p class="small muted">Ballgefühl und Spaß am Spiel stehen im Mittelpunkt. Ergebnisse sind Nebensache, Entwicklung nicht.</p></div>
-        <div class="card stack" style="gap:6px"><span class="eyebrow">D-Jugend</span><h3>Technik zuerst</h3><p class="small muted">Jeder Einzelne entwickelt sich technisch weiter. Taktik kommt Schritt für Schritt dazu. Hier öffnet sich das Tor zum Leistungsbereich.</p></div>
-        <div class="card stack" style="gap:6px"><span class="eyebrow">C-Jugend</span><h3>Laune, Lektionen, Leistung</h3><p class="small muted">Der Schritt in den Leistungsfußball, mit bis zu vier Trainingseinheiten pro Woche. Wer sich zeigt, rückt auf.</p></div>
-        <div class="card stack" style="gap:6px"><span class="eyebrow">B- und A-Jugend</span><h3>Der Sprung zu den Herren</h3><p class="small muted">Technik und Taktik fügen sich zu einem Ganzen. Ziel ist der Übergang in unsere U23 und die 1. Mannschaft.</p></div>
-      </div>
+      <Ausbildungsweg />
     </div>
   </section>
   <section class="section section-dunkel">

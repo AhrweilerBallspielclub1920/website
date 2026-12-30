@@ -1,0 +1,135 @@
+---
+// Grafik „Der Weg durch unsere Jugend“: Spielfeld mit Laufweg (Desktop), Zeitstrahl (Handy)
+import { getCollection } from 'astro:content';
+const gruppen = await getCollection('gruppen');
+const alter = (id: string) => gruppen.find((g) => g.id === id)?.data.alter ?? '';
+
+const stationen = [
+  { id: 'bambini', k: 'G', name: 'Bambini', x: 62, y: 338, r: 24 },
+  { id: 'f-junioren', k: 'F', name: 'F-Jugend', x: 156, y: 290, r: 26 },
+  { id: 'e-junioren', k: 'E', name: 'E-Jugend', x: 250, y: 322, r: 28 },
+  { id: 'd-junioren', k: 'D', name: 'D-Jugend', x: 450, y: 252, r: 32 },
+  { id: 'c-junioren', k: 'C', name: 'C-Jugend', x: 750, y: 206, r: 35 },
+  { id: 'b-junioren', k: 'B', name: 'B-Jugend', x: 936, y: 236, r: 37 },
+  { id: 'a-junioren', k: 'A', name: 'A-Jugend', x: 1044, y: 190, r: 39 },
+];
+const ziel = { x: 1142, y: 92 };
+
+const phasen = [
+  { ids: ['bambini', 'f-junioren', 'e-junioren'], kicker: 'Bambini bis E-Jugend', titel: 'Ball, Mut und Freude', text: 'Ballgefühl und Spaß am Spiel stehen im Mittelpunkt. Ergebnisse sind Nebensache, Entwicklung nicht.' },
+  { ids: ['d-junioren'], kicker: 'D-Jugend', titel: 'Technik zuerst', text: 'Jeder Einzelne entwickelt sich technisch weiter. Taktik kommt Schritt für Schritt dazu. Hier öffnet sich das Tor zum Leistungsbereich.' },
+  { ids: ['c-junioren'], kicker: 'C-Jugend', titel: 'Laune, Lektionen, Leistung', text: 'Der Schritt in den Leistungsfußball, mit bis zu vier Trainingseinheiten pro Woche. Wer sich zeigt, rückt auf.' },
+  { ids: ['b-junioren', 'a-junioren'], kicker: 'B- und A-Jugend', titel: 'Der Sprung zu den Herren', text: 'Technik und Taktik fügen sich zu einem Ganzen. Ziel ist der Übergang in unsere U23 und die 1. Mannschaft.' },
+];
+
+// weiche Kurve durch alle Stationen bis ins Tor
+const p = [...stationen, ziel];
+let weg = `M${p[0].x} ${p[0].y}`;
+for (let i = 0; i < p.length - 1; i++) {
+  const mx = (p[i].x + p[i + 1].x) / 2;
+  weg += ` C${mx} ${p[i].y} ${mx} ${p[i + 1].y} ${p[i + 1].x} ${p[i + 1].y}`;
+}
+---
+<div class="weg">
+  <svg class="weg-feld" viewBox="0 0 1200 420" role="group" aria-label="Weg von den Bambini über die F-, E-, D-, C-, B- und A-Jugend bis zur U23 und 1. Mannschaft">
+    <defs>
+      <linearGradient id="weg-rasen" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7D0B1E" /><stop offset="1" stop-color="#C2213A" /></linearGradient>
+      <pattern id="weg-netz" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 0H9M0 0V9" stroke="#fff" stroke-opacity=".55" stroke-width="1" /></pattern>
+      <clipPath id="weg-rand"><rect width="1200" height="420" rx="16" /></clipPath>
+    </defs>
+    <g clip-path="url(#weg-rand)" aria-hidden="true">
+      <rect width="1200" height="420" fill="url(#weg-rasen)" />
+      {[0, 2, 4, 6].map((i) => <rect x={i * 150} width="150" height="420" fill="#fff" opacity=".035" />)}
+      <g fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2.5">
+        <path d="M970 18H18V402H1182V130" />
+        <path d="M600 18V402" /><circle cx="600" cy="210" r="78" />
+        <path d="M18 110H128V310H18" />
+      </g>
+      <path d={weg} fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-dasharray="3 13" stroke-linecap="round" />
+      <path class="weg-linie" d={weg} fill="none" stroke="#E6CC8A" stroke-width="6" stroke-linecap="round" />
+      <rect x="1098" y="46" width="88" height="66" fill="url(#weg-netz)" />
+      <path d="M1098 114V46H1186V114" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
+    <a href="/mannschaften/1-mannschaft" aria-label="Ziel: U23 und 1. Mannschaft">
+      <text x="1186" y="34" text-anchor="end" class="weg-ziel">U23 &amp; 1. Mannschaft</text>
+    </a>
+    {stationen.map((s) => (
+      <a href={`/mannschaften/${s.id}`} aria-label={`${s.name}, ${alter(s.id)}`}>
+        <circle cx={s.x} cy={s.y} r={s.r} fill="#fff" stroke="#C9A24A" stroke-width="5" />
+        <text x={s.x} y={s.y + s.r * 0.36} text-anchor="middle" class="weg-k" font-size={s.r * 1.1}>{s.k}</text>
+        <text x={s.x} y={s.y + s.r + 25} text-anchor="middle" class="weg-name">{s.name}</text>
+      </a>
+    ))}
+    <g class="weg-ball" transform={`translate(${ziel.x} ${ziel.y})`} aria-hidden="true">
+      <circle r="14" fill="#fff" stroke="#2A2420" stroke-width="2" />
+      <path d="M0-6 5.7-1.9 3.5 4.9H-3.5L-5.7-1.9Z" fill="#2A2420" />
+      <path d="M0-6V-13M5.7-1.9 12.4-4M3.5 4.9 7.6 10.5M-3.5 4.9-7.6 10.5M-5.7-1.9-12.4-4" stroke="#2A2420" stroke-width="2" />
+    </g>
+  </svg>
+
+  <ol class="weg-phasen">
+    {phasen.map((ph) => (
+      <li>
+        <div class="weg-punkte" aria-hidden="true">{ph.ids.map((id) => <span>{stationen.find((s) => s.id === id)!.k}</span>)}</div>
+        <div class="card stack" style="gap:6px"><span class="eyebrow">{ph.kicker}</span><h3>{ph.titel}</h3><p class="small muted">{ph.text}</p></div>
+      </li>
+    ))}
+    <li class="weg-ende">
+      <div class="weg-punkte" aria-hidden="true"><span>⚽</span></div>
+      <a class="box-rot" href="/mannschaften/1-mannschaft"><strong>Ziel: U23 &amp; 1. Mannschaft</strong></a>
+    </li>
+  </ol>
+</div>
+
+<style>
+  .weg { display: flex; flex-direction: column; gap: 20px; }
+  .weg-feld { display: block; width: 100%; height: auto; }
+  .weg-feld a:hover circle { fill: #E6CC8A; }
+  .weg-feld a:hover { text-decoration: none; }
+  .weg-k { font-family: var(--display); font-weight: 800; fill: var(--rot); }
+  .weg-name { font-family: var(--sans); font-weight: 600; font-size: 17px; fill: #fff; }
+  .weg-ziel { font-family: var(--display); font-weight: 700; font-size: 25px; fill: #fff; }
+  .weg-ball { pointer-events: none; }
+  .weg-phasen { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .weg-phasen li { display: flex; }
+  .weg-phasen .card { flex: 1; border-top: 3px solid var(--gold); }
+  .weg-punkte, .weg-ende { display: none !important; }
+
+  @media (max-width: 899px) {
+    .weg-feld { display: none; }
+    .weg-phasen { grid-template-columns: 1fr; gap: 0; }
+    .weg-phasen li, .weg-phasen .weg-ende { display: flex !important; gap: 14px; position: relative; padding-bottom: 20px; }
+    .weg-phasen li:not(.weg-ende)::before { content: ''; position: absolute; left: 20px; top: 0; bottom: 0; border-left: 4px dotted var(--gold); }
+    .weg-punkte { display: flex !important; flex-direction: column; gap: 8px; position: relative; flex: none; }
+    .weg-punkte span { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--rot); color: #fff; border: 3px solid var(--gold); font-family: var(--display); font-weight: 800; font-size: 22px; }
+    .weg-phasen .weg-ende { padding-bottom: 0; align-items: center; }
+    .weg-ende .weg-punkte span { background: #fff; }
+    .weg-ende .box-rot { flex: 1; padding: 16px 20px; }
+  }
+</style>
+
+<script>
+  // Ball läuft einmal ins Tor, sobald die Grafik sichtbar ist
+  const feld = document.querySelector<SVGSVGElement>('.weg-feld');
+  const linie = feld?.querySelector<SVGPathElement>('.weg-linie');
+  const ball = feld?.querySelector<SVGGElement>('.weg-ball');
+  if (feld && linie && ball && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((e) => {
+      if (!e[0].isIntersecting) return;
+      io.disconnect();
+      const l = linie.getTotalLength();
+      linie.style.strokeDasharray = `${l}`;
+      const start = performance.now();
+      const schritt = (t: number) => {
+        const f = Math.min(1, Math.max(0, (t - start) / 4500));
+        const s = l * (f < 0.5 ? 2 * f * f : 1 - (2 - 2 * f) ** 2 / 2);
+        const pt = linie.getPointAtLength(s);
+        ball.setAttribute('transform', `translate(${pt.x} ${pt.y}) rotate(${s})`);
+        linie.style.strokeDashoffset = `${l - s}`;
+        if (f < 1) requestAnimationFrame(schritt);
+      };
+      requestAnimationFrame(schritt);
+    }, { threshold: 0.5 });
+    io.observe(feld);
+  }
+</script>
