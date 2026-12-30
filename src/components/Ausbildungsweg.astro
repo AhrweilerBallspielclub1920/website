@@ -58,7 +58,7 @@ const level = [
   <svg class="weg-kreis" viewBox="-296 -270 592 530" role="group" aria-label="In der Mitte steht der Spieler oder die Spielerin. Rundherum: Wahrnehmen, das schulen wir. Entscheiden, das machst du. Ausführen, das üben wir. Außen die Altersklassen von G bis A, Tempo und Gegnerdruck nehmen zu.">
     <defs>
       <linearGradient id="weg-band" x1="0" x2="1"><stop offset="0" stop-color="#F0A9B2" stop-opacity=".55" /><stop offset=".5" stop-color="#E6CC8A" /><stop offset="1" stop-color="#C9A24A" /></linearGradient>
-      <radialGradient id="weg-glanz"><stop offset=".5" stop-color="#FFF3D1" stop-opacity=".9" /><stop offset="1" stop-color="#FFF3D1" stop-opacity="0" /></radialGradient>
+      <radialGradient id="weg-glanz"><stop offset=".7" stop-color="#FFF3D1" stop-opacity=".9" /><stop offset="1" stop-color="#FFF3D1" stop-opacity="0" /></radialGradient>
       <clipPath id="weg-mitte"><circle r="92" /></clipPath>
       {kompetenz.map((k) => <><path id={`weg-${k.id}1`} d={k.oben} /><path id={`weg-${k.id}2`} d={k.unten} /></>)}
     </defs>
@@ -88,7 +88,7 @@ const level = [
       <circle cy="-56" r="18" fill="#D9A47E" /><path d="M-19-54C-21-80 21-80 19-54 12-66-4-60-19-54Z" fill="#2A2420" />
       <circle cx="-5" cy="-53" r="2.2" fill="#2A2420" /><circle cx="8" cy="-53" r="2.2" fill="#2A2420" /><path d="M-3-45Q2-41 7-45" fill="none" stroke="#2A2420" stroke-width="2" stroke-linecap="round" />
       <g transform="translate(58 56)"><circle r="12" fill="#fff" stroke="#2A2420" stroke-width="2" /><path d="M0-5 4.8-1.6 3 4.1H-3L-4.8-1.6Z" fill="#2A2420" /><path d="M0-5V-11M4.8-1.6 10.6-3.4M3 4.1 6.5 9M-3 4.1-6.5 9M-4.8-1.6-10.6-3.4" stroke="#2A2420" stroke-width="1.8" /></g>
-      <circle cx={station('d-junioren').x} cy={station('d-junioren').y} r="74" fill="url(#weg-glanz)" />
+      <circle cx={station('d-junioren').x} cy={station('d-junioren').y} r="62" fill="url(#weg-glanz)" />
       <text class="weg-mehr" text-anchor="middle"><tspan x="0" y="220">Mehr Tempo,</tspan><tspan x="0" y="248">mehr Gegnerdruck</tspan></text>
     </g>
     {stationen.map((s) => (
@@ -125,7 +125,7 @@ const level = [
   .weg-kopf { grid-area: kopf; color: #fff; text-align: center; }
   .weg-kopf h3 { font-family: var(--display); font-weight: 800; font-size: 44px; line-height: 1.1; color: #fff; }
   .weg-kopf p { color: #E6CC8A; font-size: 18px; }
-  .weg-kreis { grid-area: kreis; display: block; width: 100%; height: auto; align-self: center; position: relative; }
+  .weg-kreis { grid-area: kreis; display: block; width: 100%; height: auto; align-self: center; position: relative; overflow: visible; }
   .weg-kreis a:hover circle { stroke: #2A2420; }
   .weg-wort { font-family: var(--display); font-weight: 800; font-size: 34px; fill: #B0102A; }
   .weg-wer { font-family: var(--sans); font-weight: 600; font-size: 17px; fill: #2A2420; }
