@@ -13,7 +13,8 @@
 /club/geschichte/*               /verein/geschichte                301
 /club/stadion/*                  /verein/stadion                   301
 /club/schiedsrichter/*           /verein/schiedsrichter            301
-/abc-fussballschule/*            /jugend/fussballschule            301
+/abc-fussballschule/*            /jugend                           301
+/jugend/fussballschule           /jugend                           301
 /talentsuche-foerderung/*        /jugend/probetraining             301
 /ferienfreizeit/*                /jugend/ferienfreizeit            301
 /vereinsheim-belegungsplan/*     /verein/vereinsheim               301
