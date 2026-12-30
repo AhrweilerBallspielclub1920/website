@@ -2,12 +2,14 @@
 // Grafik „Der Weg durch unsere Jugend“: Spielfeld mit Laufweg (Desktop), Zeitstrahl (Handy)
 import { getCollection } from 'astro:content';
 const gruppen = await getCollection('gruppen');
-const alter = (id: string) => gruppen.find((g) => g.id === id)?.data.alter ?? '';
+// aus „U13 / U12“ wird „U12 / U13“, aus „U7 und jünger“ wird „bis U7“
+const alter = (id: string) => (gruppen.find((g) => g.id === id)?.data.alter ?? '')
+  .replace(/^(U\d+) und jünger$/, 'bis $1').split(' / ').reverse().join(' / ');
 
 const stationen = [
-  { id: 'bambini', k: 'G', name: 'Bambini', x: 62, y: 338, r: 24 },
-  { id: 'f-junioren', k: 'F', name: 'F-Jugend', x: 156, y: 290, r: 26 },
-  { id: 'e-junioren', k: 'E', name: 'E-Jugend', x: 250, y: 322, r: 28 },
+  { id: 'bambini', k: 'G', name: 'Bambini', x: 66, y: 316, r: 24 },
+  { id: 'f-junioren', k: 'F', name: 'F-Jugend', x: 160, y: 272, r: 26 },
+  { id: 'e-junioren', k: 'E', name: 'E-Jugend', x: 254, y: 304, r: 28 },
   { id: 'd-junioren', k: 'D', name: 'D-Jugend', x: 450, y: 252, r: 32 },
   { id: 'c-junioren', k: 'C', name: 'C-Jugend', x: 750, y: 206, r: 35 },
   { id: 'b-junioren', k: 'B', name: 'B-Jugend', x: 936, y: 236, r: 37 },
@@ -16,10 +18,10 @@ const stationen = [
 const ziel = { x: 1142, y: 92 };
 
 const phasen = [
-  { ids: ['bambini', 'f-junioren', 'e-junioren'], kicker: 'Bambini bis E-Jugend', titel: 'Ball, Mut und Freude', text: 'Ballgefühl und Spaß am Spiel stehen im Mittelpunkt. Ergebnisse sind Nebensache, Entwicklung nicht.' },
-  { ids: ['d-junioren'], kicker: 'D-Jugend', titel: 'Technik zuerst', text: 'Jeder Einzelne entwickelt sich technisch weiter. Taktik kommt Schritt für Schritt dazu. Hier öffnet sich das Tor zum Leistungsbereich.' },
-  { ids: ['c-junioren'], kicker: 'C-Jugend', titel: 'Laune, Lektionen, Leistung', text: 'Der Schritt in den Leistungsfußball, mit bis zu vier Trainingseinheiten pro Woche. Wer sich zeigt, rückt auf.' },
-  { ids: ['b-junioren', 'a-junioren'], kicker: 'B- und A-Jugend', titel: 'Der Sprung zu den Herren', text: 'Technik und Taktik fügen sich zu einem Ganzen. Ziel ist der Übergang in unsere U23 und die 1. Mannschaft.' },
+  { ids: ['bambini', 'f-junioren', 'e-junioren'], klassen: 'G · F · E', u: 'bis U11', titel: 'Ball, Mut und Freude', text: 'Ballgefühl und Spaß am Spiel stehen im Mittelpunkt. Ergebnisse sind Nebensache, Entwicklung nicht.' },
+  { ids: ['d-junioren'], klassen: 'D', u: 'U12 / U13', titel: 'Technik zuerst', text: 'Jeder Einzelne entwickelt sich technisch weiter. Taktik kommt Schritt für Schritt dazu. Hier öffnet sich das Tor zum Leistungsbereich.' },
+  { ids: ['c-junioren'], klassen: 'C', u: 'U14 / U15', titel: 'Laune, Lektionen, Leistung', text: 'Der Schritt in den Leistungsfußball, mit bis zu vier Trainingseinheiten pro Woche. Wer sich zeigt, rückt auf.' },
+  { ids: ['b-junioren', 'a-junioren'], klassen: 'B · A', u: 'U16 bis U19', titel: 'Der Sprung zu den Herren', text: 'Technik und Taktik fügen sich zu einem Ganzen. Ziel ist der Übergang in unsere U23 und die 1. Mannschaft.' },
 ];
 
 // weiche Kurve durch alle Stationen bis ins Tor
@@ -58,6 +60,7 @@ for (let i = 0; i < p.length - 1; i++) {
         <circle cx={s.x} cy={s.y} r={s.r} fill="#fff" stroke="#C9A24A" stroke-width="5" />
         <text x={s.x} y={s.y + s.r * 0.36} text-anchor="middle" class="weg-k" font-size={s.r * 1.1}>{s.k}</text>
         <text x={s.x} y={s.y + s.r + 25} text-anchor="middle" class="weg-name">{s.name}</text>
+        <text x={s.x} y={s.y + s.r + 45} text-anchor="middle" class="weg-u">{alter(s.id)}</text>
       </a>
     ))}
     <g class="weg-ball" transform={`translate(${ziel.x} ${ziel.y})`} aria-hidden="true">
@@ -71,7 +74,12 @@ for (let i = 0; i < p.length - 1; i++) {
     {phasen.map((ph) => (
       <li>
         <div class="weg-punkte" aria-hidden="true">{ph.ids.map((id) => <span>{stationen.find((s) => s.id === id)!.k}</span>)}</div>
-        <div class="card stack" style="gap:6px"><span class="eyebrow">{ph.kicker}</span><h3>{ph.titel}</h3><p class="small muted">{ph.text}</p></div>
+        <div class="card stack" style="gap:6px">
+          <h3 class="weg-titel"><span>{ph.klassen}</span> <small>{ph.u}</small></h3>
+          <strong>{ph.titel}</strong>
+          <p class="small muted">{ph.text}</p>
+          <div class="weg-links">{ph.ids.map((id) => <a href={`/mannschaften/${id}`}>{stationen.find((s) => s.id === id)!.name} <span>{alter(id)}</span></a>)}</div>
+        </div>
       </li>
     ))}
     <li class="weg-ende">
@@ -88,15 +96,22 @@ for (let i = 0; i < p.length - 1; i++) {
   .weg-feld a:hover { text-decoration: none; }
   .weg-k { font-family: var(--display); font-weight: 800; fill: var(--rot); }
   .weg-name { font-family: var(--sans); font-weight: 600; font-size: 17px; fill: #fff; }
+  .weg-u { font-family: var(--sans); font-weight: 500; font-size: 15px; fill: #E6CC8A; }
   .weg-ziel { font-family: var(--display); font-weight: 700; font-size: 25px; fill: #fff; }
   .weg-ball { pointer-events: none; }
   .weg-phasen { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
   .weg-phasen li { display: flex; }
   .weg-phasen .card { flex: 1; border-top: 3px solid var(--gold); }
+  .weg-titel { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; font-family: var(--display); font-weight: 800; font-size: 34px; color: var(--rot); }
+  .weg-titel small { font-size: 22px; font-weight: 700; color: var(--gold-text); }
+  .weg-links { display: none; }
   .weg-punkte, .weg-ende { display: none !important; }
 
   @media (max-width: 899px) {
     .weg-feld { display: none; }
+    .weg-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .weg-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid var(--linie); border-radius: 999px; font-size: 14px; font-weight: 600; }
+    .weg-links span { color: var(--text-2); font-weight: 400; }
     .weg-phasen { grid-template-columns: 1fr; gap: 0; }
     .weg-phasen li, .weg-phasen .weg-ende { display: flex !important; gap: 14px; position: relative; padding-bottom: 20px; }
     .weg-phasen li:not(.weg-ende)::before { content: ''; position: absolute; left: 20px; top: 0; bottom: 0; border-left: 4px dotted var(--gold); }

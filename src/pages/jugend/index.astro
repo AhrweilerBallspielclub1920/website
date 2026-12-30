@@ -2,8 +2,6 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Ausbildungsweg from '../../components/Ausbildungsweg.astro';
-import { getCollection } from 'astro:content';
-const jugend = (await getCollection('gruppen')).filter((g) => g.data.bereich === 'Jugend').sort((a, b) => a.data.reihenfolge - b.data.reihenfolge);
 ---
 <Base title="Jugend">
   <PageHead titel="UNSERE JUGEND" text="Rund 25 Teams von den Bambini bis zur A-Jugend – ausgebildet nach einer gemeinsamen Spielphilosophie." />
@@ -32,14 +30,6 @@ const jugend = (await getCollection('gruppen')).filter((g) => g.data.bereich ===
         <h2>Der Weg durch unsere Jugend</h2>
       </div>
       <Ausbildungsweg />
-    </div>
-  </section>
-  <section class="section section-dunkel">
-    <div class="wrap stack-lg">
-      <h2>Altersklassen</h2>
-      <div class="grid-sm">
-        {jugend.map((g) => <a class="team-kachel" href={`/mannschaften/${g.id}`}><strong>{g.data.name}</strong><span>{g.data.alter}</span></a>)}
-      </div>
     </div>
   </section>
   <section class="section">
