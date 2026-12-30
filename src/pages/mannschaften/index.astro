@@ -7,7 +7,9 @@ const teams = await getCollection('teams');
 const anzahl = (id: string) => teams.filter((t) => t.data.gruppe === id).length;
 ---
 <Base title="Mannschaften">
-  <PageHead titel="MANNSCHAFTEN" text="Alle Teams des Ahrweiler BC – mit Trainern, Trainingszeiten und Kontakt." />
+  <PageHead titel="MANNSCHAFTEN" text="Alle Teams des Ahrweiler BC – mit Trainern, Trainingszeiten und Kontakt.">
+    <a class="btn btn-hell" style="align-self:flex-start" href="https://www.fussball.de/verein/ahrweiler-bc-rheinland/-/id/00ES8GNB78000098VV0AG08LVUPGND5I" target="_blank" rel="noopener">Kompletter Vereinsspielplan auf fussball.de</a>
+  </PageHead>
   {['Senioren', 'Jugend'].map((b) => (
     <section class={b === 'Jugend' ? 'section section-creme' : 'section'}>
       <div class="wrap stack-lg">
