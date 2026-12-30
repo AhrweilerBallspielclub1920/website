@@ -129,6 +129,10 @@ const pinned = (await getCollection('news', ({ data }) => data.angepinnt && !dat
     </div>
   </footer>
 
+  <button type="button" class="nach-oben" id="nach-oben" aria-label="Nach oben" title="Nach oben" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+  </button>
+
   <script>
     const header = document.getElementById('kopf');
     const btn = header?.querySelector('.menu-toggle');
@@ -136,6 +140,19 @@ const pinned = (await getCollection('news', ({ data }) => data.angepinnt && !dat
       const open = header!.classList.toggle('open');
       btn.setAttribute('aria-expanded', String(open));
     });
+    // "Nach oben"-Pfeil: erscheint nach etwas Scrollen
+    const hoch = document.getElementById('nach-oben');
+    if (hoch) {
+      hoch.hidden = false;
+      const pruefen = () => hoch.classList.toggle('sichtbar', window.scrollY > 500);
+      window.addEventListener('scroll', pruefen, { passive: true });
+      pruefen();
+      hoch.addEventListener('click', () => {
+        const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: ruhig ? 'auto' : 'smooth' });
+        (document.querySelector('.brand') as HTMLElement | null)?.focus({ preventScroll: true });
+      });
+    }
     // Dropdowns schließen, wenn außerhalb geklickt wird
     document.addEventListener('click', (e) => {
       document.querySelectorAll('.nav details[open]').forEach((d) => {

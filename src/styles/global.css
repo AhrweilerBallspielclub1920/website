@@ -204,3 +204,12 @@ a.sponsor-kachel:hover { border-color: var(--gold); transform: translateY(-2px);
 .prose img { border-radius: 10px; }
 .prose .galerie { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); margin-top: 8px; }
 .prose .galerie img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* "Nach oben"-Pfeil */
+.nach-oben { position: fixed; right: 20px; bottom: 20px; z-index: 50; width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--gold); background: var(--rot); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 8px 22px rgba(42,36,32,.25); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .2s, transform .2s, background .15s; }
+.nach-oben.sichtbar { opacity: 1; transform: none; pointer-events: auto; }
+.nach-oben:hover { background: var(--rot-dunkel); }
+.nach-oben svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 640px) { .nach-oben { right: 14px; bottom: 14px; width: 48px; height: 48px; } }
+@media (prefers-reduced-motion: reduce) { .nach-oben { transition: none; } }
+@media print { .nach-oben { display: none; } }
