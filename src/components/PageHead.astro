@@ -1,6 +1,8 @@
 ---
 interface Props { titel: string; text?: string; crumbs?: { href: string; label: string }[] }
 const { titel, text, crumbs = [] } = Astro.props;
+// Längstes Wort bestimmt auf schmalen Bildschirmen die Schriftgröße, damit nichts umbricht oder herausragt
+const wort = Math.max(...titel.split(/[\s\-–\/]+/).map((w) => w.length), 1);
 ---
 <section class="page-head">
   <div class="wrap">
@@ -8,7 +10,7 @@ const { titel, text, crumbs = [] } = Astro.props;
       <a href="/">Start</a>
       {crumbs.map((c) => (<><span aria-hidden="true">/</span><a href={c.href}>{c.label}</a></>))}
     </nav>
-    <h1>{titel}</h1>
+    <h1 style={`--wort:${wort}`}>{titel}</h1>
     {text && <p>{text}</p>}
     <slot />
   </div>

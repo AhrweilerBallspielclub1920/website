@@ -95,7 +95,7 @@ const berichteFuer = (name: string) => news.filter((n) => n.data.team === name).
             )}
             <div class="card stack" style="gap:6px">
               <h3>Kontakt</h3>
-              <a href={`mailto:${kontakt}`}>{kontakt}</a>
+              <a href={`mailto:${kontakt}`}>{kontakt.split('@')[0]}@<wbr />{kontakt.split('@')[1]}</a>
             </div>
           </aside>
         </section>

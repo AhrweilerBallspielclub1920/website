@@ -137,7 +137,7 @@ p { margin: 0; }
 /* Seitenkopf Unterseiten */
 .page-head { background: var(--dunkel); color: #fff; border-bottom: 3px solid var(--gold); }
 .page-head .wrap { padding-top: 44px; padding-bottom: 44px; display: flex; flex-direction: column; gap: 12px; }
-.page-head h1 { font-size: clamp(44px, 6vw, 72px); line-height: .95; }
+.page-head h1 { font-size: min(clamp(44px, 6vw, 72px), calc((100vw - 48px) / (var(--wort, 1) * .52))); line-height: .95; }
 .page-head p { color: #E0D7CC; font-size: 18px; max-width: 760px; }
 .crumbs { font-size: 14px; color: #CFC5B9; display: flex; gap: 8px; flex-wrap: wrap; }
 .crumbs a { color: #CFC5B9; }
@@ -151,7 +151,7 @@ p { margin: 0; }
 .team { display: flex; flex-wrap: wrap; gap: 32px; padding: 48px 0; border-bottom: 1px solid var(--linie); scroll-margin-top: 20px; }
 .team:last-child { border-bottom: 0; }
 .team-main { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
-.team-side { flex: 1 1 300px; display: flex; flex-direction: column; gap: 16px; }
+.team-side { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
 .person { display: flex; gap: 14px; align-items: center; }
 .avatar { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--sand); color: var(--gold-text); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 16px; border: 2px solid var(--gold-hell); }
 .liste { list-style: none; padding: 0; margin: 0; }
@@ -177,7 +177,7 @@ input, select, textarea { font: inherit; font-size: 16px; padding: 12px 14px; mi
 textarea { min-height: 140px; }
 .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 15px; }
 .check input { width: 20px; min-height: 20px; height: 20px; margin-top: 2px; flex: none; }
-.form-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.form-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
 .hidden { position: absolute; left: -9999px; }
 .hinweis { background: #F7EDD6; border-left: 0; border-radius: 10px; padding: 16px 18px; font-size: 15px; color: #4A3A12; }
 
