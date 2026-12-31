@@ -3,7 +3,7 @@ import '../styles/global.css';
 import { getCollection } from 'astro:content';
 
 interface Props { title?: string; description?: string; aktiv?: string }
-const { title, description = 'Ahrweiler BC 1920 e.V. – Fußball im Apollinarisstadion, Bad Neuenahr-Ahrweiler. Von den Bambini bis zur 1. Mannschaft.', aktiv = '' } = Astro.props;
+const { title, description = 'Ahrweiler BC 1920 e.V.: leistungsorientierter Fußballverein im Ahrtal. Rund 20 Jugendteams, von den Bambini bis zur 1. Mannschaft.', aktiv = '' } = Astro.props;
 const seitentitel = title ? `${title} | Ahrweiler BC 1920 e.V.` : 'Ahrweiler BC 1920 e.V. – Offizielle Vereinsseite';
 
 const gruppen = (await getCollection('gruppen')).sort((a, b) => a.data.reihenfolge - b.data.reihenfolge);
