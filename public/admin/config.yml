@@ -146,6 +146,12 @@ collections:
             fields:
               - { name: name, label: Name, widget: string }
               - { name: rolle, label: Funktion, widget: string }
+          - name: jahrgangsmanager
+            label: Jahrgangsmanager
+            widget: list
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: rolle, label: Zuständig für, widget: string }
       - name: sponsoren
         label: Sponsoren
         file: src/data/sponsoren.json

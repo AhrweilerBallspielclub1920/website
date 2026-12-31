@@ -6,5 +6,12 @@
     { "name": "Michael Lorca", "rolle": "Geschäftsführer & Abteilungsleiter Senioren" },
     { "name": "Sarah Preußner", "rolle": "Sponsoring & Kommunikation" },
     { "name": "Thomas Lorenz", "rolle": "Jugendleiter" }
+  ],
+  "jahrgangsmanager": [
+    { "name": "Kai Wolbeck", "rolle": "F-Jugend" },
+    { "name": "Senad Sukic", "rolle": "B-Jugend" },
+    { "name": "Darijo Matosevic", "rolle": "E-Jugend" },
+    { "name": "Björn Glasner", "rolle": "C-Jugend" },
+    { "name": "Thomas Lorenz", "rolle": "D-Jugend" }
   ]
 }

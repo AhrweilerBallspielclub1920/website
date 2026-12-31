@@ -21,6 +21,11 @@ import { initialen } from '../../lib/utils';
     <div class="wrap stack">
       <h2>Jahrgangsmanager</h2>
       <img src="/uploads/jahrgangsmanager.webp" srcset="/uploads/jahrgangsmanager-klein.webp 1000w, /uploads/jahrgangsmanager.webp 2000w" sizes="(max-width: 1240px) 94vw, 1192px" width="2000" height="976" loading="lazy" alt="Gruppenfoto der fünf Jahrgangsmanager des Ahrweiler BC" style="display:block;width:100%;height:auto;border-radius:12px" />
+      <div class="grid">
+        {vorstand.jahrgangsmanager.map((m) => (
+          <div class="card person"><span class="avatar" aria-hidden="true">{initialen(m.name)}</span><div class="stack" style="gap:0"><strong>{m.name}</strong><span class="small muted">{m.rolle}</span></div></div>
+        ))}
+      </div>
     </div>
   </section>
   <section class="section" id="trainer" style="padding-top:0">
