@@ -157,6 +157,9 @@ p { margin: 0; }
 .liste { list-style: none; padding: 0; margin: 0; }
 .liste li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--linie); }
 .liste li:last-child { border-bottom: 0; }
+/* lange Wörter umbrechen statt über die Kachel laufen lassen */
+.liste li > strong:first-child { flex: none; max-width: 60%; }
+.liste li > strong:first-child + span:last-child { min-width: 0; overflow-wrap: anywhere; text-align: right; }
 .box-rot { background: var(--rot); color: #fff; border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 12px; }
 .box-rot h3 { font-family: var(--display); font-size: 28px; font-weight: 800; }
 
