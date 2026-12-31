@@ -1,6 +1,6 @@
 ---
 // Grafik „Der Weg durch unsere Jugend“: Spieler in der Mitte (wahrnehmen, entscheiden, ausführen),
-// darum das Band der Altersklassen, das mit Tempo und Gegnerdruck breiter wird
+// darum das Band der Altersklassen, das mit Tempo, Athletik und Gegnerdruck breiter wird
 import { getCollection } from 'astro:content';
 const gruppen = await getCollection('gruppen');
 // aus „U13 / U12“ wird „U12 / U13“, aus „U7 und jünger“ wird „bis U7“
@@ -42,14 +42,14 @@ const kompetenz = [
   { id: 'a', d: segment(122, 238), titel: 'Ausführen', zeile: 'Das üben wir', oben: bogen(238, 122, 138), unten: bogen(238, 122, 164), f: '#fff' },
 ];
 
-// jede Box: ein Satz, drei kurze Zeilen, zwei Werte, damit alle gleich groß bleiben
+// jede Box: ein Satz, drei kurze Zeilen, drei Werte, damit alle gleich groß bleiben
 const level = [
-  { ids: ['d-junioren'], platz: 'd', klassen: 'D-Jugend', u: 'U11 bis U13', titel: 'Das beste Alter zum Lernen', punkte: ['Technik bei hohem Tempo', 'Erst schauen, dann spielen', 'Eigene Lösungen finden'], werte: [['Tempo', 4], ['Gegnerdruck', 3]] },
-  { ids: ['c-junioren'], platz: 'c', klassen: 'C-Jugend', u: 'U14 / U15', titel: 'Unter Druck bestehen', punkte: ['Weniger Zeit und Platz', 'Athletik kommt dazu', 'Positionen ausprobieren'], werte: [['Tempo', 4], ['Gegnerdruck', 4]] },
-  { ids: ['bambini', 'f-junioren', 'e-junioren'], platz: 'gfe', klassen: 'G · F · E', u: 'bis U10', titel: 'Ball entdecken', punkte: ['Viel spielen, viel lachen', 'Erste Tricks und Schüsse', 'Beide Füße benutzen'], werte: [['Tempo', 2], ['Gegnerdruck', 1]] },
-  { ids: ['b-junioren'], platz: 'b', klassen: 'B-Jugend', u: 'U16 / U17', titel: 'Die eigene Rolle finden', punkte: ['Feste Position im Team', 'Taktik wird wichtig', 'Volles Tempo im Spiel'], werte: [['Tempo', 5], ['Gegnerdruck', 4]] },
-  { ids: ['a-junioren'], platz: 'a', klassen: 'A-Jugend', u: 'U18 / U19', titel: 'Bereit für die Herren', punkte: ['Tempo wie bei den Herren', 'Taktik sicher umsetzen', 'Ziel: U23 und Erste'], werte: [['Tempo', 5], ['Gegnerdruck', 5]] },
-  { ids: [], platz: 'alle', klassen: 'Alle', u: 'G bis A', titel: 'Für jedes Alter da', punkte: ['Gutes Training für alle', 'Eigene Ideen zählen', 'Fehler gehören dazu'], werte: [['Spaß', 5], ['Förderung', 5]] },
+  { ids: ['d-junioren'], platz: 'd', klassen: 'D-Jugend', u: 'U11 bis U13', titel: 'Das beste Alter zum Lernen', punkte: ['Technik bei hohem Tempo', 'Erst schauen, dann spielen', 'Eigene Lösungen finden'], werte: [['Tempo', 4], ['Gegnerdruck', 3], ['Athletik', 2]] },
+  { ids: ['c-junioren'], platz: 'c', klassen: 'C-Jugend', u: 'U14 / U15', titel: 'Unter Druck bestehen', punkte: ['Weniger Zeit und Platz', 'Athletik wird wichtiger', 'Positionen ausprobieren'], werte: [['Tempo', 4], ['Gegnerdruck', 4], ['Athletik', 3]] },
+  { ids: ['bambini', 'f-junioren', 'e-junioren'], platz: 'gfe', klassen: 'G · F · E', u: 'bis U10', titel: 'Ball entdecken', punkte: ['Viel spielen, viel lachen', 'Erste Tricks und Schüsse', 'Beide Füße benutzen'], werte: [['Tempo', 2], ['Gegnerdruck', 1], ['Athletik', 1]] },
+  { ids: ['b-junioren'], platz: 'b', klassen: 'B-Jugend', u: 'U16 / U17', titel: 'Die eigene Rolle finden', punkte: ['Feste Position im Team', 'Taktik wird wichtig', 'Volles Tempo im Spiel'], werte: [['Tempo', 5], ['Gegnerdruck', 4], ['Athletik', 4]] },
+  { ids: ['a-junioren'], platz: 'a', klassen: 'A-Jugend', u: 'U18 / U19', titel: 'Bereit für die Herren', punkte: ['Tempo wie bei den Herren', 'Taktik sicher umsetzen', 'Ziel: U23 und Erste'], werte: [['Tempo', 5], ['Gegnerdruck', 5], ['Athletik', 5]] },
+  { ids: [], platz: 'alle', klassen: 'Alle', u: 'G bis A', titel: 'Für jedes Alter da', punkte: ['Gutes Training für alle', 'Eigene Ideen zählen', 'Fehler gehören dazu'], werte: [['Spaß', 5], ['Förderung', 5], ['Teamgeist', 5]] },
 ] as { ids: string[]; platz: string; klassen: string; u: string; titel: string; punkte: string[]; werte: [string, number][] }[];
 ---
 <div class="weg">
@@ -58,7 +58,7 @@ const level = [
     <p>Wir schulen deine Wahrnehmung. Die Entscheidung triffst du.</p>
   </div>
 
-  <svg class="weg-kreis" viewBox="-296 -270 592 530" role="group" aria-label="In der Mitte steht der Spieler oder die Spielerin. Rundherum: Wahrnehmen, das schulen wir. Entscheiden, das machst du. Ausführen, das üben wir. Außen die Altersklassen von G bis A, Tempo und Gegnerdruck nehmen zu.">
+  <svg class="weg-kreis" viewBox="-296 -270 592 530" role="group" aria-label="In der Mitte steht der Spieler oder die Spielerin. Rundherum: Wahrnehmen, das schulen wir. Entscheiden, das machst du. Ausführen, das üben wir. Außen die Altersklassen von G bis A, Tempo, Athletik und Gegnerdruck nehmen zu.">
     <defs>
       <linearGradient id="weg-band" x1="0" x2="1"><stop offset="0" stop-color="#F0A9B2" stop-opacity=".55" /><stop offset=".5" stop-color="#E6CC8A" /><stop offset="1" stop-color="#C9A24A" /></linearGradient>
       <radialGradient id="weg-glanz"><stop offset=".7" stop-color="#FFF3D1" stop-opacity=".9" /><stop offset="1" stop-color="#FFF3D1" stop-opacity="0" /></radialGradient>
@@ -78,7 +78,7 @@ const level = [
       <circle r="92" fill="#FBF7F0" />
       <text y="35" text-anchor="middle" class="weg-du">DU</text>
       <circle cx={station('d-junioren').x} cy={station('d-junioren').y} r="62" fill="url(#weg-glanz)" />
-      <text class="weg-mehr" text-anchor="middle"><tspan x="0" y="220">Mehr Tempo,</tspan><tspan x="0" y="248">mehr Gegnerdruck</tspan></text>
+      <text class="weg-mehr" text-anchor="middle"><tspan x="0" y="220">Mehr Tempo, Athletik</tspan><tspan x="0" y="248">und Gegnerdruck</tspan></text>
     </g>
     {stationen.map((s) => (
       <a href={`/mannschaften/${s.id}`} aria-label={`${s.name}, ${alter(s.id)}`}>
@@ -119,7 +119,7 @@ const level = [
   .weg-wer { font-family: var(--sans); font-weight: 600; font-size: 17px; fill: #2A2420; }
   .weg-du { font-family: var(--display); font-weight: 800; font-size: 100px; fill: #B0102A; }
   .weg-k { font-family: var(--display); font-weight: 800; }
-  .weg-mehr { font-family: var(--display); font-weight: 800; font-size: 28px; fill: #E6CC8A; }
+  .weg-mehr { font-family: var(--display); font-weight: 800; font-size: 26px; fill: #E6CC8A; }
 
   .weg-karte { display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: 14px; background: #FBF7F0; color: #2A2420; font-size: 15px; line-height: 1.4; }
   .weg-karte strong { font-size: 17px; }
@@ -147,7 +147,7 @@ const level = [
     :is(.weg-d, .weg-c) .weg-klasse { font-size: 46px; }
     :is(.weg-d, .weg-c) .weg-klasse small { font-size: 26px; }
     :is(.weg-d, .weg-c) strong { font-size: 21px; }
-    :is(.weg-d, .weg-c) dl { margin: 0; gap: 6px; }
+    :is(.weg-d, .weg-c) dl { margin: 0; }
   }
   /* Tablet und Handy: Kreis oben, darunter gleich große Boxen */
   @media (max-width: 1199px) {
