@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
+import Anreise from '../../components/Anreise.astro';
 const plaetze = [
   { name: 'Hauptplatz', fakten: [['Belag', 'Naturrasen'], ['Kapazität', '4.558 Plätze'], ['Tribüne', '450 Sitzplätze'], ['Leichtathletik', 'sechs Bahnen']] },
   { name: 'Mittelplatz', fakten: [['Belag', 'Kunstrasen'], ['Eröffnet', 'Juni 2023'], ['Genutzt für', 'Training und Spiele']] },
@@ -20,24 +21,7 @@ const plaetze = [
           </div>
         ))}
       </div>
-      <div class="stack" id="anreise">
-        <h2>Ort &amp; Anreise</h2>
-        <div class="grid plaetze">
-          <div class="card stack">
-            <h3>Adresse</h3>
-            <p>Apollinarisstadion<br />Kreuzstraße 110<br />53474 Bad Neuenahr-Ahrweiler</p>
-            <p><a href="https://www.google.com/maps/dir/?api=1&destination=Apollinarisstadion%2C+Kreuzstra%C3%9Fe+110%2C+53474+Bad+Neuenahr-Ahrweiler" target="_blank" rel="noopener">Route planen (Google Maps)</a></p>
-          </div>
-          <div class="card stack">
-            <h3>Mit dem Auto</h3>
-            <p>A61 bis zum Autobahndreieck Bad Neuenahr-Ahrweiler, dann über die A573 in die Stadt.</p>
-          </div>
-          <div class="card stack">
-            <h3>Mit Bus &amp; Bahn</h3>
-            <p>Nächster Bahnhof: Bad Neuenahr (Ahrtalbahn).</p>
-          </div>
-        </div>
-      </div>
+      <Anreise ort="Apollinarisstadion" strasse="Kreuzstraße 110" />
     </div>
   </section>
 </Base>

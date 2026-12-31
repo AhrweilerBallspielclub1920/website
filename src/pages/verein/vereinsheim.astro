@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
+import Anreise from '../../components/Anreise.astro';
 const zeiten = [
   ['Montag', '16:30–20:00 Uhr'], ['Dienstag', '16:30–20:00 Uhr'], ['Donnerstag', '16:30–20:00 Uhr'],
   ['Übrige Tage', 'nach Absprache'],
@@ -12,7 +13,7 @@ const angebot = [
 const mail = (betreff: string) => `mailto:info@ahrweilerbc.com?subject=${encodeURIComponent(betreff)}`;
 ---
 <Base title="Vereinsheim & Fanshop" description="Vereinsheim des Ahrweiler BC: Öffnungszeiten, Fanshop und Teamsportartikel. Montag, Dienstag und Donnerstag von 16:30 bis 20 Uhr.">
-  <PageHead titel="VEREINSHEIM & FANSHOP" text="Das Jahnheim am Ahrstadion: Treffpunkt für Teams und Familien, dazu alles in ABC‑Farben." crumbs={[{ href: '/verein/vorstand', label: 'Verein' }]} />
+  <PageHead titel="VEREINSHEIM & FANSHOP" text="Direkt am Apollinarisstadion: Treffpunkt für Teams und Familien, dazu alles in ABC‑Farben." crumbs={[{ href: '/verein/vorstand', label: 'Verein' }]} />
 
   <section class="section">
     <div class="wrap heim-zwei">
@@ -52,7 +53,8 @@ const mail = (betreff: string) => `mailto:info@ahrweilerbc.com?subject=${encodeU
   </section>
 
   <section class="section">
-    <div class="wrap">
+    <div class="wrap stack-lg">
+      <Anreise ort="Vereinsheim am Apollinarisstadion" strasse="Kreuzstraße 108" />
       <div class="card heim-raum" style="background:var(--creme)">
         <div class="stack" style="gap:8px;flex:1 1 380px">
           <h2>Mannschaftsabend, Sitzung oder Feier?</h2>
