@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+const cup = 'https://ahrtalcup-2027-ahrweilerbc.netlify.app';
+// Kurzfassung der Turnierseite. Uhrzeiten und Spielplan stehen nur dort, damit nichts doppelt gepflegt wird.
+const tage = [
+  { tag: 'Donnerstag', datum: '27. Mai', info: 'Fronleichnam', teams: ['U6', 'U7', 'U8', 'U9', 'U12'] },
+  { tag: 'Freitag', datum: '28. Mai', info: 'Brückentag', teams: ['U10', 'U11', 'U13'] },
+  { tag: 'Samstag', datum: '29. Mai', info: 'Abends spielen die Sponsoren', teams: ['U14', 'Sponsoren'] },
+  { tag: 'Sonntag', datum: '30. Mai', info: 'Der Abschluss', teams: ['U15'] },
+];
+const gruende = [
+  { titel: 'Ehrgeizig auf dem Platz', text: 'Ein Turnier für Teams, die sich messen wollen. Mit festem Spielplan und Schiedsrichtern.' },
+  { titel: 'Herzlich daneben', text: 'Vier Tage Fußball mitten in Bad Neuenahr-Ahrweiler, im Apollinarisstadion.' },
+  { titel: 'Live dabei', text: 'Live-Ergebnisse während des Turniers, danach gibt es Bericht und Fotos.' },
+];
+---
+<Base title="AhrtalCup 2027" description="AhrtalCup 2027 beim Ahrweiler BC: zehn Jugendturniere von U6 bis U15, 27. bis 30. Mai 2027 im Apollinarisstadion." aktiv="ahrtalcup">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <span class="eyebrow">Wahl Firmengruppe Edition</span>
+        <h1>AHRTALCUP<br /><span>2027</span></h1>
+        <p style="font-size:21px;max-width:560px">Ehrgeizig auf dem Platz. Herzlich daneben. Vier Tage Jugendfußball am Fronleichnamswochenende.</p>
+        <div class="row">
+          <a href={`${cup}/#anmeldung`} class="btn btn-hell" target="_blank" rel="noopener">Team anmelden</a>
+          <a href={cup} class="btn btn-rahmen" target="_blank" rel="noopener">Zur Turnierseite</a>
+        </div>
+      </div>
+      <dl class="cup-zahlen">
+        <div><dt>Tage</dt><dd>4</dd></div>
+        <div><dt>Turniere</dt><dd>10</dd></div>
+        <div><dt>Altersklassen</dt><dd>U6–U15</dd></div>
+        <div><dt>Mai 2027</dt><dd>27.–30.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap stack-lg">
+      <div class="stack" style="gap:8px">
+        <span class="eyebrow">Wer spielt wann?</span>
+        <h2>Vier Tage, zehn Turniere</h2>
+      </div>
+      <div class="cup-raster cup-tage">
+        {tage.map((t) => (
+          <div class="card stack" style="gap:8px;border-top:3px solid var(--gold)">
+            <span class="small muted">{t.tag}</span>
+            <h3 class="display" style="font-size:34px;color:var(--rot)">{t.datum}</h3>
+            <p class="small muted">{t.info}</p>
+            <p class="cup-teams">{t.teams.map((u) => <span>{u}</span>)}</p>
+          </div>
+        ))}
+      </div>
+      <p><a href={`${cup}/#zeitplan`} target="_blank" rel="noopener">Alle Uhrzeiten und Spielformen auf der Turnierseite →</a></p>
+    </div>
+  </section>
+
+  <section class="section section-creme">
+    <div class="wrap stack-lg">
+      <div class="stack" style="gap:8px">
+        <span class="eyebrow">Darum lohnt es sich</span>
+        <h2>Mehr als ein Turnier</h2>
+      </div>
+      <div class="cup-raster cup-gruende">
+        {gruende.map((g) => <div class="card stack" style="gap:6px"><h3>{g.titel}</h3><p class="muted">{g.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="box-rot cup-aufruf">
+        <div class="stack" style="gap:8px;flex:1 1 420px">
+          <h2>Seid ihr dabei?</h2>
+          <p>Die Plätze sind je Turnier begrenzt. Startgebühr: 40 € pro Team, 25 € für U8 und U9. U6 und U7 spielen kostenlos.</p>
+          <p class="small">Fragen oder Interesse am Sponsorenturnier? <a href="mailto:turniere@ahrweilerbc.com" style="color:#fff;text-decoration:underline">turniere@ahrweilerbc.com</a></p>
+        </div>
+        <a href={`${cup}/#anmeldung`} class="btn btn-hell" target="_blank" rel="noopener">Team anmelden</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cup-zahlen { flex: 1 1 340px; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .cup-zahlen div { display: flex; flex-direction: column-reverse; justify-content: center; align-items: center; min-height: 130px; padding: 16px 8px; border: 1px solid rgba(230,204,138,.6); border-radius: var(--radius); background: rgba(0,0,0,.12); text-align: center; }
+  .cup-zahlen dd { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(38px, 5vw, 56px); line-height: 1; color: var(--gold-hell); white-space: nowrap; }
+  .cup-raster { display: grid; gap: 20px; }
+  .cup-tage { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cup-gruende { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cup-teams { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+  .cup-teams span { padding: 4px 12px; border-radius: 99px; background: var(--rot-hell); color: var(--rot-dunkel); font-size: 15px; font-weight: 600; }
+  .cup-aufruf { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 32px; }
+  @media (max-width: 899px) { .cup-tage { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cup-gruende { grid-template-columns: 1fr; } }
+  @media (max-width: 479px) { .cup-tage { grid-template-columns: 1fr; } .cup-aufruf { padding: 24px; } }
+</style>

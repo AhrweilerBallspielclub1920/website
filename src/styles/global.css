@@ -93,7 +93,7 @@ p { margin: 0; }
 .nav .dropdown .label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--gold-text); padding: 8px 12px 2px; }
 .menu-toggle { display: none; }
 
-@media (max-width: 1000px) {
+@media (max-width: 1180px) {
   .site-header .wrap { flex-wrap: wrap; }
   .menu-toggle { display: inline-flex; }
   .nav, .header-cta { display: none; width: 100%; }
