@@ -42,12 +42,14 @@ const kompetenz = [
   { id: 'a', d: segment(122, 238), titel: 'Ausführen', zeile: 'Das üben wir', oben: bogen(238, 122, 138), unten: bogen(238, 122, 164), f: '#fff' },
 ];
 
+// jede Box: ein Satz, drei kurze Zeilen, zwei Werte, damit alle gleich groß bleiben
 const level = [
-  { ids: ['d-junioren'], platz: 'd', klassen: 'D-Jugend', u: 'U11 bis U13', titel: 'Das beste Alter zum Lernen. Hier geben wir alles.', punkte: ['Technik bei hohem Tempo', 'Den Kopf oben: erst schauen, dann spielen', 'Eigene Lösungen gegen echte Gegner'], tempo: 4, druck: 3 },
-  { ids: ['bambini', 'f-junioren', 'e-junioren'], platz: 'l1', klassen: 'G · F · E', u: 'bis U10', titel: 'Ball entdecken', punkte: ['Viel spielen, viel lachen', 'Erste Tricks und Schüsse', 'Beide Füße benutzen'], tempo: 2, druck: 1 },
-  { ids: ['c-junioren'], platz: 'l3', klassen: 'C', u: 'U14 / U15', titel: 'Unter Druck bestehen', punkte: ['Weniger Zeit, weniger Platz', 'Athletik kommt dazu', 'Verschiedene Positionen testen'], tempo: 4, druck: 4 },
-  { ids: ['b-junioren', 'a-junioren'], platz: 'l4', klassen: 'B · A', u: 'U16 bis U19', titel: 'Durchstarten', punkte: ['Volles Tempo, voller Gegnerdruck', 'Feste Position und Taktik', 'Bereit für U23 und 1. Mannschaft'], tempo: 5, druck: 5 },
-];
+  { ids: ['d-junioren'], platz: 'd', klassen: 'D-Jugend', u: 'U11 bis U13', titel: 'Das beste Alter zum Lernen. Hier geben wir alles.', kurz: 'Bestes Alter, voller Einsatz', punkte: ['Technik bei hohem Tempo', 'Erst schauen, dann spielen', 'Eigene Lösungen finden'], werte: [['Tempo', 4], ['Gegnerdruck', 3]] },
+  { ids: ['bambini', 'f-junioren', 'e-junioren'], platz: 'l1', klassen: 'G · F · E', u: 'bis U10', titel: 'Ball entdecken', punkte: ['Viel spielen, viel lachen', 'Erste Tricks und Schüsse', 'Beide Füße benutzen'], werte: [['Tempo', 2], ['Gegnerdruck', 1]] },
+  { ids: ['c-junioren'], platz: 'l3', klassen: 'C', u: 'U14 / U15', titel: 'Unter Druck bestehen', punkte: ['Weniger Zeit und Platz', 'Athletik kommt dazu', 'Positionen ausprobieren'], werte: [['Tempo', 4], ['Gegnerdruck', 4]] },
+  { ids: ['b-junioren', 'a-junioren'], platz: 'l4', klassen: 'B · A', u: 'U16 bis U19', titel: 'Durchstarten', punkte: ['Volles Tempo im Spiel', 'Feste Position und Taktik', 'Bereit für die Herren'], werte: [['Tempo', 5], ['Gegnerdruck', 5]] },
+  { ids: [], platz: 'alle', klassen: 'Alle', u: 'G bis A', titel: 'Für jedes Alter da', punkte: ['Gutes Training für alle', 'Eigene Ideen zählen', 'Fehler gehören dazu'], werte: [['Spaß', 5], ['Förderung', 5]] },
+] as { ids: string[]; platz: string; klassen: string; u: string; titel: string; kurz?: string; punkte: string[]; werte: [string, number][] }[];
 ---
 <div class="weg">
   <div class="weg-kopf">
@@ -59,7 +61,6 @@ const level = [
     <defs>
       <linearGradient id="weg-band" x1="0" x2="1"><stop offset="0" stop-color="#F0A9B2" stop-opacity=".55" /><stop offset=".5" stop-color="#E6CC8A" /><stop offset="1" stop-color="#C9A24A" /></linearGradient>
       <radialGradient id="weg-glanz"><stop offset=".7" stop-color="#FFF3D1" stop-opacity=".9" /><stop offset="1" stop-color="#FFF3D1" stop-opacity="0" /></radialGradient>
-      <clipPath id="weg-mitte"><circle r="92" /></clipPath>
       {kompetenz.map((k) => <><path id={`weg-${k.id}1`} d={k.oben} /><path id={`weg-${k.id}2`} d={k.unten} /></>)}
     </defs>
     <g aria-hidden="true">
@@ -74,20 +75,7 @@ const level = [
       ))}
       {[0, 120, 240].map((w) => <g transform={`rotate(${w}) translate(0 -141)`}><circle r="15" fill="#7D0B1E" /><path d="M-4-7 4 0-4 7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></g>)}
       <circle r="92" fill="#FBF7F0" />
-      <g clip-path="url(#weg-mitte)"><path d="M-92 58H92V92H-92Z" fill="#E6CC8A" /></g>
-      <g stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <path d="M-10 26-20 46-16 66" stroke="#D9A47E" stroke-width="12" /><path d="M10 26 24 42 34 58" stroke="#D9A47E" stroke-width="12" />
-        <path d="M-18 53-16 66H-25" stroke="#B0102A" stroke-width="12" /><path d="M29 50 34 59 42 55" stroke="#B0102A" stroke-width="12" />
-        <path d="M-22-24-42-8-50-22" stroke="#D9A47E" stroke-width="10" /><path d="M22-24 40-6 54-14" stroke="#D9A47E" stroke-width="10" />
-        <path d="M-20-26-35-14" stroke="#B0102A" stroke-width="16" /><path d="M20-26 34-13" stroke="#B0102A" stroke-width="16" />
-      </g>
-      <path d="M-20 8H20L24 32H4L0 24-4 32H-24Z" fill="#2A2420" stroke="#2A2420" stroke-width="4" stroke-linejoin="round" />
-      <path d="M-20-34H20L20 12H-20Z" fill="#B0102A" stroke="#B0102A" stroke-width="6" stroke-linejoin="round" />
-      <path d="M-9-37Q0-27 9-37" fill="#D9A47E" stroke="#E6CC8A" stroke-width="3" />
-      <text y="4" text-anchor="middle" class="weg-du">DU</text>
-      <circle cy="-56" r="18" fill="#D9A47E" /><path d="M-19-54C-21-80 21-80 19-54 12-66-4-60-19-54Z" fill="#2A2420" />
-      <circle cx="-5" cy="-53" r="2.2" fill="#2A2420" /><circle cx="8" cy="-53" r="2.2" fill="#2A2420" /><path d="M-3-45Q2-41 7-45" fill="none" stroke="#2A2420" stroke-width="2" stroke-linecap="round" />
-      <g transform="translate(58 56)"><circle r="12" fill="#fff" stroke="#2A2420" stroke-width="2" /><path d="M0-5 4.8-1.6 3 4.1H-3L-4.8-1.6Z" fill="#2A2420" /><path d="M0-5V-11M4.8-1.6 10.6-3.4M3 4.1 6.5 9M-3 4.1-6.5 9M-4.8-1.6-10.6-3.4" stroke="#2A2420" stroke-width="1.8" /></g>
+      <text y="35" text-anchor="middle" class="weg-du">DU</text>
       <circle cx={station('d-junioren').x} cy={station('d-junioren').y} r="62" fill="url(#weg-glanz)" />
       <text class="weg-mehr" text-anchor="middle"><tspan x="0" y="220">Mehr Tempo,</tspan><tspan x="0" y="248">mehr Gegnerdruck</tspan></text>
     </g>
@@ -101,27 +89,27 @@ const level = [
 
   {level.map((l) => (
     <div class={`weg-karte weg-${l.platz}`}>
-      <p class="weg-klasse"><span>{l.klassen}</span> <small>{l.u}</small></p>
-      <strong>{l.titel}</strong>
+      <div class="weg-oben">
+        <p class="weg-klasse"><span>{l.klassen}</span> <small>{l.u}</small></p>
+        {l.kurz ? <><strong class="weg-lang">{l.titel}</strong><strong class="weg-kurz">{l.kurz}</strong></> : <strong>{l.titel}</strong>}
+      </div>
       <ul>{l.punkte.map((p) => <li>{p}</li>)}</ul>
       <dl>
-        {[['Tempo', l.tempo], ['Gegnerdruck', l.druck]].map(([n, v]) => (
-          <div><dt>{n}</dt><dd aria-label={`${v} von 5`}>{[1, 2, 3, 4, 5].map((i) => <i class={i <= Number(v) ? 'an' : ''} style={`--g:${6 + i * 3}px`} />)}</dd></div>
+        {l.werte.map(([n, v]) => (
+          <div><dt>{n}</dt><dd aria-label={`${v} von 5`}>{[1, 2, 3, 4, 5].map((i) => <i class={i <= v ? 'an' : ''} style={`--g:${6 + i * 3}px`} />)}</dd></div>
         ))}
       </dl>
-      <p class="weg-links">{l.ids.map((id) => <a href={`/mannschaften/${id}`}>{station(id).name} <span>{alter(id)}</span></a>)}</p>
+      <p class="weg-links">
+        {l.ids.map((id) => <a href={`/mannschaften/${id}`}>{station(id).name}</a>)}
+        {!l.ids.length && <a href="/mannschaften">Alle Teams</a>}
+      </p>
     </div>
   ))}
-
-  <div class="weg-karte weg-alle">
-    <strong>Für jedes Alter da</strong>
-    <p>Von den Bambini bis zur A‑Jugend bekommt jedes Team gutes Training. Der Spaß am Ball bleibt immer dabei.</p>
-  </div>
 </div>
 <p class="small muted">Vereinfacht dargestellt, angelehnt an <a href="https://leistungssport.net/fileadmin/user_upload/lsp20_04_Pietzonka_Hohmann_Ergaenzung_Lit.pdf" rel="noopener">Pietzonka und Hohmann, Leistungssport 4/2020</a>.</p>
 
 <style>
-  .weg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); grid-template-areas: 'kopf kopf kopf' 'l1 d l3' 'l1 kreis l3' 'alle kreis l4'; grid-template-rows: auto auto 1fr auto; gap: 16px; padding: 28px; border-radius: 16px; background: linear-gradient(20deg, #7D0B1E, #C2213A); }
+  .weg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); grid-template-areas: 'kopf kopf kopf' 'd d d' 'l1 kreis l3' 'alle kreis l4'; grid-template-rows: auto auto 1fr 1fr; gap: 20px; padding: 28px; border-radius: 16px; background: linear-gradient(20deg, #7D0B1E, #C2213A); }
   .weg-kopf { grid-area: kopf; color: #fff; text-align: center; }
   .weg-kopf h3 { font-family: var(--display); font-weight: 800; font-size: 44px; line-height: 1.1; color: #fff; }
   .weg-kopf p { color: #E6CC8A; font-size: 18px; }
@@ -129,51 +117,51 @@ const level = [
   .weg-kreis a:hover circle { stroke: #2A2420; }
   .weg-wort { font-family: var(--display); font-weight: 800; font-size: 34px; fill: #B0102A; }
   .weg-wer { font-family: var(--sans); font-weight: 600; font-size: 17px; fill: #2A2420; }
-  .weg-du { font-family: var(--display); font-weight: 800; font-size: 28px; fill: #fff; }
+  .weg-du { font-family: var(--display); font-weight: 800; font-size: 100px; fill: #B0102A; }
   .weg-k { font-family: var(--display); font-weight: 800; }
   .weg-mehr { font-family: var(--display); font-weight: 800; font-size: 28px; fill: #E6CC8A; }
 
   .weg-karte { display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: 14px; background: #FBF7F0; color: #2A2420; font-size: 15px; line-height: 1.4; }
   .weg-karte strong { font-size: 17px; }
-  .weg-l1 { grid-area: l1; align-self: end; } .weg-l3 { grid-area: l3; align-self: end; } .weg-l4 { grid-area: l4; } .weg-d { grid-area: d; }
-  .weg-alle { grid-area: alle; background: none; border: 2px solid #E6CC8A; color: #fff; align-self: start; }
+  .weg-l1 { grid-area: l1; } .weg-l3 { grid-area: l3; } .weg-l4 { grid-area: l4; } .weg-d { grid-area: d; } .weg-alle { grid-area: alle; }
+  .weg-oben { display: grid; gap: 8px; }
   .weg-klasse { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 10px; font-family: var(--display); font-weight: 800; font-size: 34px; line-height: 1; color: #B0102A; }
   .weg-klasse small { font-size: 20px; color: #2A2420; }
   .weg-karte ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
   .weg-karte li { position: relative; padding-left: 16px; }
   .weg-karte li::before { content: ''; position: absolute; left: 0; top: .5em; width: 7px; height: 7px; border-radius: 50%; background: #B0102A; }
-  .weg-karte dl { margin: 4px 0 0; display: grid; gap: 2px; }
+  .weg-karte dl { margin: auto 0 0; display: grid; gap: 2px; }
   .weg-karte dl div { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 24px; }
   .weg-karte dt { font-weight: 600; }
   .weg-karte dd { margin: 0; display: flex; align-items: center; gap: 4px; }
   .weg-karte dd i { width: var(--g); height: var(--g); border-radius: 50%; border: 2px solid #C9A24A; }
   .weg-karte dd i.an { background: #B0102A; border-color: #B0102A; }
-  .weg-links { display: none; }
-  .weg-d { background: #E6CC8A; padding: 20px 24px; box-shadow: 0 0 0 4px #fff, 0 12px 40px rgb(0 0 0 / .35); }
-  .weg-d .weg-klasse { font-size: 46px; }
-  .weg-d .weg-klasse small { font-size: 28px; }
-  .weg-d strong { font-size: 21px; line-height: 1.25; }
-  .weg-d dl { grid-template-columns: 1fr 1fr; gap: 4px 28px; }
+  .weg-links, .weg-kurz { display: none; }
+  .weg-d { background: #E6CC8A; box-shadow: 0 0 0 4px #fff; }
   .weg-d dd i { border-color: #8A6A1F; }
 
-  @media (min-width: 900px) and (max-width: 1099px) {
-    .weg { padding: 20px 16px; gap: 12px; }
-    .weg-karte { padding: 14px; font-size: 14px; }
-    .weg-karte dl div { flex-direction: column; align-items: flex-start; gap: 0; }
+  @media (min-width: 1100px) {
+    .weg-karte { padding: 20px; }
+    .weg-d { display: grid; grid-template-columns: minmax(0, 1fr) auto 234px; align-items: center; gap: 48px; }
+    .weg-d .weg-klasse { justify-content: start; gap: 0 16px; font-size: 50px; }
+    .weg-d .weg-klasse small { font-size: 28px; }
+    .weg-d strong { font-size: 21px; }
+    .weg-d dl { margin: 0; gap: 6px; }
   }
-  @media (max-width: 899px) {
-    .weg { display: flex; flex-direction: column; padding: 24px 14px; }
+  /* Tablet und Handy: Kreis oben, darunter gleich große Boxen */
+  @media (max-width: 1099px) {
+    .weg { grid-template-columns: 1fr 1fr; grid-template-areas: 'kopf kopf' 'kreis kreis' 'd d' 'l1 l3' 'l4 alle'; grid-template-rows: auto; padding: 24px 20px; }
+    .weg-kreis { max-width: 560px; margin: 0 auto; }
+    .weg-links { display: flex; gap: 8px; }
+    .weg-links a { flex: 1; display: grid; place-items: center; min-height: 44px; padding: 0 4px; border: 1px solid #C9A24A; border-radius: 999px; background: #fff; font-size: 14px; font-weight: 600; }
+  }
+  @media (max-width: 599px) {
+    .weg { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'kopf' 'kreis' 'd' 'l1' 'l3' 'l4' 'alle'; padding: 24px 14px; gap: 16px; }
     .weg-kopf h3 { font-size: 32px; }
     .weg-kopf p { font-size: 16px; }
-    .weg-kreis { max-width: 560px; margin: 0 auto; }
-    .weg-l1, .weg-l3, .weg-alle { align-self: stretch; }
-    .weg-d { margin: 4px; }
     .weg-wer { font-size: 20px; }
-    .weg-d .weg-klasse { font-size: 40px; }
-    .weg-d dl { grid-template-columns: 1fr; }
-    .weg-links { display: flex; flex-wrap: wrap; gap: 8px; }
-    .weg-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid #C9A24A; border-radius: 999px; background: #fff; font-size: 14px; font-weight: 600; }
-    .weg-links span { color: #5E554C; font-weight: 400; }
+    .weg-lang { display: none; }
+    .weg-kurz { display: block; }
   }
 
   /* Wahrnehmen, entscheiden, ausführen leuchten zweimal nacheinander auf */
