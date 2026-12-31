@@ -2,15 +2,17 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 const plaetze = [
-  { name: 'Apollinarisstadion (Rasen)', fakten: [['Kapazität', '4.558 Plätze'], ['Sitzplätze', '450'], ['Tribüne', 'überdacht'], ['Leichtathletik', 'sechs Bahnen']] },
-  { name: 'Apollinarisstadion (Kunstrasen)', fakten: [['Seit', 'Oktober 2011'], ['Maße', '68 × 105 m'], ['Tribüne', 'überdacht, ca. 300 Zuschauer'], ['Flutlicht', 'ja']] },
+  { name: 'Hauptplatz', fakten: [['Belag', 'Naturrasen'], ['Kapazität', '4.558 Plätze'], ['Tribüne', '450 Sitzplätze'], ['Leichtathletik', 'sechs Bahnen']] },
+  { name: 'Mittelplatz', fakten: [['Belag', 'Kunstrasen'], ['Eröffnet', 'Juni 2023'], ['Genutzt für', 'Training und Spiele']] },
+  { name: 'Westplatz', fakten: [['Belag', 'Kunstrasen'], ['Maße', '68 × 105 m'], ['Tribüne', 'ca. 300 Zuschauer'], ['Flutlicht', 'ja']] },
 ];
 ---
 <Base title="Stadion & Plätze">
-  <PageHead titel="STADION & PLÄTZE" text="Unsere Heimat: das Apollinarisstadion in Bad Neuenahr-Ahrweiler mit Rasen- und Kunstrasenplatz." crumbs={[{ href: '/verein/vorstand', label: 'Verein' }]} />
+  <PageHead titel="STADION & PLÄTZE" text="Unsere Heimat: das Apollinarisstadion in Bad Neuenahr-Ahrweiler mit einem Rasenplatz und zwei Kunstrasenplätzen." crumbs={[{ href: '/verein/vorstand', label: 'Verein' }]} />
   <section class="section">
     <div class="wrap stack-lg">
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
+      <h2>Apollinarisstadion</h2>
+      <div class="grid plaetze">
         {plaetze.map((p) => (
           <div class="card stack" style="border-top:3px solid var(--gold)">
             <h3 class="display" style="font-size:26px">{p.name}</h3>
@@ -20,10 +22,10 @@ const plaetze = [
       </div>
       <div class="stack" id="anreise">
         <h2>Ort &amp; Anreise</h2>
-        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+        <div class="grid plaetze">
           <div class="card stack">
-            <h3>Apollinarisstadion</h3>
-            <p>Kreuzstraße 110<br />53474 Bad Neuenahr-Ahrweiler</p>
+            <h3>Adresse</h3>
+            <p>Apollinarisstadion<br />Kreuzstraße 110<br />53474 Bad Neuenahr-Ahrweiler</p>
             <p><a href="https://www.google.com/maps/dir/?api=1&destination=Apollinarisstadion%2C+Kreuzstra%C3%9Fe+110%2C+53474+Bad+Neuenahr-Ahrweiler" target="_blank" rel="noopener">Route planen (Google Maps)</a></p>
           </div>
           <div class="card stack">
@@ -39,3 +41,8 @@ const plaetze = [
     </div>
   </section>
 </Base>
+
+<style>
+  .plaetze { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 859px) { .plaetze { grid-template-columns: 1fr; } }
+</style>
