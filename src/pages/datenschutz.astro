@@ -1,13 +1,115 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+// Beschreibt nur, was diese Website wirklich tut. Bei neuen Einbindungen, Formularen oder Diensten hier ergänzen
+// und das Datum "Stand" anpassen.
 ---
 <Base title="Datenschutz">
-  <PageHead titel="DATENSCHUTZ" />
+  <PageHead titel="DATENSCHUTZ" text="Welche Daten wir verarbeiten, wofür und welche Rechte du hast." />
   <section class="section">
     <div class="wrap prose">
-      <div class="hinweis"><strong>Vor dem Go-live ausfüllen:</strong> Den rechtlich geprüften Text von der bisherigen Seite (ahrweilerbc.com/datenschutz) übernehmen und um Netlify (Hosting, Formulare), selbst gehostete Schriften und die Einbindungen von fussball.de und calendarapp.de (Belegungsplan Vereinsheim) ergänzen.</div>
-      <p>Ahrweiler Ballspiel-Club 1920 e.V.<br />Kreuzstraße 108<br />53474 Bad Neuenahr-Ahrweiler<br /><a href="mailto:info@ahrweilerbc.com">info@ahrweilerbc.com</a></p>
+      <h2>Kurz zusammengefasst</h2>
+      <ul>
+        <li>Diese Website setzt selbst keine Cookies und nutzt keine Analyse- oder Werbedienste.</li>
+        <li>Inhalte von fussball.de und calendarapp.de werden erst geladen, wenn du es auswählst.</li>
+        <li>Angaben aus unseren Formularen nutzen wir nur für dein Anliegen.</li>
+      </ul>
+
+      <h2>1. Wer ist verantwortlich?</h2>
+      <p>Ahrweiler Ballspiel-Club 1920 e.V.<br />Kreuzstraße 108<br />53474 Bad Neuenahr-Ahrweiler<br />vertreten durch den Vorstand nach § 26 BGB<br />E-Mail: <a href="mailto:info@ahrweilerbc.com">info@ahrweilerbc.com</a></p>
+      <p>An diese Adresse kannst du dich mit allen Fragen zum Datenschutz wenden.</p>
+
+      <h2>2. Aufruf der Website und Hosting</h2>
+      <p>Unsere Website wird bei Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA, gehostet. Beim Aufruf überträgt dein Browser technisch notwendige Daten, die Netlify in Protokollen speichert:</p>
+      <ul>
+        <li>IP-Adresse</li>
+        <li>Datum und Uhrzeit des Zugriffs</li>
+        <li>aufgerufene Seite oder Datei und zuvor besuchte Seite</li>
+        <li>Browser, Betriebssystem und Gerätetyp</li>
+      </ul>
+      <p>Das ist nötig, um die Website auszuliefern, Fehler zu finden und Angriffe abzuwehren. Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und funktionierenden Website (Art. 6 Abs. 1 lit. f DSGVO). Netlify speichert die Zugriffsprotokolle nach eigenen Angaben 30 Tage. Netlify verarbeitet die Daten in unserem Auftrag, Grundlage ist der Auftragsverarbeitungsvertrag, der Teil der Nutzungsbedingungen von Netlify ist.</p>
+      <p>Dabei können Daten in die USA übertragen werden. Netlify ist nach eigenen Angaben unter dem EU-U.S. Data Privacy Framework zertifiziert. Für dieses Abkommen hat die EU-Kommission ein angemessenes Datenschutzniveau festgestellt (Art. 45 DSGVO). Mehr dazu in der <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener">Datenschutzerklärung von Netlify</a> (Englisch).</p>
+      <p>Die Schriftarten liegen auf unserem eigenen Webspace. Es wird keine Verbindung zu Google Fonts aufgebaut.</p>
+
+      <h2>3. Cookies und Speicher im Browser</h2>
+      <p>Wir setzen keine Cookies. Nur wenn du bei einer Tabelle oder einem Spielplan „fussball.de immer laden“ ankreuzt, merkt sich dein Browser diese Auswahl im lokalen Speicher (Eintrag „abc-fussballde-ok“). Das ist nötig, um deinen Wunsch umzusetzen (§ 25 Abs. 2 Nr. 2 TDDDG). Der Eintrag bleibt, bis du ihn löschst:</p>
+      <div class="card stack" style="gap:12px;align-items:flex-start" id="fussballde-auswahl">
+        <strong>Deine Auswahl für fussball.de</strong>
+        <p class="muted" data-fb-status aria-live="polite">Deine Auswahl kannst du in den Browser-Einstellungen löschen.</p>
+        <button type="button" class="btn btn-rot" data-fb-reset hidden>Freigabe zurücknehmen</button>
+      </div>
+
+      <h2>4. Formulare und E-Mail</h2>
+      <h3>Kontaktformular</h3>
+      <p>Wir verarbeiten deinen Namen, deine E-Mail-Adresse, das gewählte Thema und deine Nachricht, um deine Anfrage zu beantworten.</p>
+      <h3>Anfrage zum Probetraining</h3>
+      <p>Wir verarbeiten Vorname, Geburtsjahr, gewünschtes Team, Position und bisherigen Verein der Spielerin oder des Spielers sowie Name, E-Mail-Adresse, Telefonnummer und Nachricht der Kontaktperson. Freiwillige Angaben sind im Formular gekennzeichnet. Die Angaben gehen an das zuständige Trainerteam und die Jugendleitung. Bei Kindern unter 16 Jahren muss ein Elternteil die Anfrage stellen.</p>
+      <h3>ABC 4 Future</h3>
+      <p>Wir verarbeiten Name, E-Mail-Adresse oder Handynummer, deine Angaben zu dir und deinen Interessen und deine Nachricht, um uns bei dir zu melden und passende Kontakte herzustellen. An Betriebe oder andere Kontaktpersonen geben wir deine Angaben nur weiter, wenn das mit dir abgesprochen ist.</p>
+      <h3>Gemeinsame Regeln für alle Formulare</h3>
+      <p>Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit mit Wirkung für die Zukunft widerrufen, eine kurze E-Mail an uns reicht. Die Formulardaten werden über Netlify übertragen und dort gespeichert (siehe Punkt 2). Zum Schutz vor Spam prüft Netlify die Eingaben mit dem Dienst Akismet der Automattic Inc., USA. Wir löschen die Angaben, sobald dein Anliegen erledigt ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+      <h3>E-Mail</h3>
+      <p>Wenn du uns schreibst, verarbeiten wir deine E-Mail-Adresse und den Inhalt deiner Nachricht, um dir zu antworten. Rechtsgrundlage ist unser berechtigtes Interesse an der Bearbeitung von Anfragen (Art. 6 Abs. 1 lit. f DSGVO) oder, wenn es um eine Mitgliedschaft oder einen Vertrag geht, Art. 6 Abs. 1 lit. b DSGVO. Unverschlüsselte E-Mails sind auf dem Übertragungsweg nicht vollständig geschützt.</p>
+
+      <h2>5. Mitgliedsantrag</h2>
+      <p>Mit dem Mitgliedsantrag verarbeiten wir die darin abgefragten Angaben, zum Beispiel Name, Anschrift, Geburtsdatum und Bankverbindung, sowie das mitgeschickte Foto. Wir brauchen sie, um die Mitgliedschaft zu führen, Beiträge einzuziehen und die Spielberechtigung zu beantragen (Art. 6 Abs. 1 lit. b DSGVO). Für die Spielberechtigung geben wir die nötigen Daten an die zuständigen Fußballverbände weiter. Freiwillige Angaben und die Veröffentlichung von Fotos beruhen auf deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Die ausführlichen Informationen stehen im Mitgliedsantrag selbst.</p>
+      <p>Du möchtest Antrag und Bankdaten nicht per E-Mail schicken? Sprich uns an, dann finden wir einen anderen Weg.</p>
+
+      <h2>6. Tabellen und Spielpläne von fussball.de</h2>
+      <p>Auf den Mannschaftsseiten kannst du Tabellen und Spielpläne von fussball.de anzeigen lassen. Anbieter ist die DFB GmbH &amp; Co. KG, DFB-Campus, Kennedyallee 274, 60528 Frankfurt am Main. Erst wenn du auf „anzeigen“ klickst oder das automatische Laden erlaubt hast, verbindet sich dein Browser mit fussball.de. Dabei werden deine IP-Adresse und technische Browserdaten übertragen. fussball.de kann außerdem eigene Cookies oder ähnliche Techniken einsetzen.</p>
+      <p>Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG). Eine gespeicherte Freigabe kannst du unter <a href="#fussballde-auswahl">Punkt 3</a> zurücknehmen. Mehr in der <a href="https://www.fussball.de/privacy" target="_blank" rel="noopener">Datenschutzerklärung von fussball.de</a>.</p>
+
+      <h2>7. Belegungsplan des Vereinsheims</h2>
+      <p>Den Belegungsplan stellt calendarapp.de bereit. Anbieter ist die Tool Loft UG (haftungsbeschränkt), Ystader Str. 17, 10437 Berlin. Erst wenn du auf „Belegungsplan anzeigen“ klickst, verbindet sich dein Browser mit calendarapp.de. Dabei werden deine IP-Adresse und technische Browserdaten übertragen.</p>
+      <p>Wenn du dort einen Termin anfragst, werden dein Name, deine E-Mail-Adresse, der gewünschte Zeitraum und deine freiwilligen Angaben wie Telefonnummer und Kommentar an calendarapp.de übertragen und an uns weitergegeben. Wir nutzen sie, um deine Anfrage zu bearbeiten.</p>
+      <p>Rechtsgrundlage für das Laden ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG), für die Terminanfrage Art. 6 Abs. 1 lit. b DSGVO. Deine Auswahl wird nicht gespeichert, beim nächsten Besuch fragen wir wieder. Mehr in der <a href="https://calendarapp.de/seite/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung von calendarapp.de</a>.</p>
+
+      <h2>8. Fotos, Namen und Spielberichte</h2>
+      <p>Wir berichten über unser Vereinsleben und nennen dabei zum Beispiel Mannschaften, Trainerinnen und Trainer, Ansprechpersonen und Ergebnisse. Rechtsgrundlage ist unser berechtigtes Interesse, über den Verein zu informieren (Art. 6 Abs. 1 lit. f DSGVO), oder die Einwilligung der Abgebildeten, bei Kindern die der Eltern (Art. 6 Abs. 1 lit. a DSGVO). Du möchtest nicht mehr gezeigt oder genannt werden? Schreib uns an <a href="mailto:info@ahrweilerbc.com">info@ahrweilerbc.com</a>.</p>
+
+      <h2>9. Links zu anderen Websites</h2>
+      <p>Wir verlinken auf andere Angebote, zum Beispiel Google Maps, fussball.de, die Website zum AhrtalCup und unsere Sponsoren. Erst wenn du einen Link anklickst, werden Daten an den jeweiligen Anbieter übertragen. Dort gilt dessen Datenschutzerklärung.</p>
+
+      <h2>10. Wie lange speichern wir Daten?</h2>
+      <p>Wir speichern personenbezogene Daten nur so lange, wie wir sie für den jeweiligen Zweck brauchen. Danach löschen wir sie, sofern keine gesetzlichen Aufbewahrungsfristen gelten, etwa für Unterlagen zu Beiträgen und Zahlungen.</p>
+
+      <h2>11. Deine Rechte</h2>
+      <p>Du hast das Recht auf:</p>
+      <ul>
+        <li>Auskunft über deine gespeicherten Daten (Art. 15 DSGVO)</li>
+        <li>Berichtigung falscher Daten (Art. 16 DSGVO)</li>
+        <li>Löschung (Art. 17 DSGVO)</li>
+        <li>Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
+        <li>Übertragung deiner Daten (Art. 20 DSGVO)</li>
+        <li>Widerruf einer Einwilligung mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO)</li>
+      </ul>
+      <div class="hinweis"><strong>Widerspruchsrecht:</strong> Verarbeiten wir Daten auf Grundlage eines berechtigten Interesses (Art. 6 Abs. 1 lit. f DSGVO), kannst du dem jederzeit aus Gründen widersprechen, die sich aus deiner besonderen Situation ergeben (Art. 21 DSGVO).</div>
+      <p>Eine E-Mail an <a href="mailto:info@ahrweilerbc.com">info@ahrweilerbc.com</a> reicht. Du musst uns keine Daten geben. Ohne die Pflichtangaben können wir deine Anfrage oder deinen Mitgliedsantrag aber nicht bearbeiten. Automatisierte Entscheidungen oder Profiling gibt es bei uns nicht.</p>
+      <p>Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren. Für uns zuständig ist:</p>
+      <p>Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Rheinland-Pfalz<br />Hintere Bleiche 34, 55116 Mainz<br />Telefon: 06131 8920-0<br />E-Mail: <a href="mailto:poststelle@datenschutz.rlp.de">poststelle@datenschutz.rlp.de</a><br /><a href="https://www.datenschutz.rlp.de" target="_blank" rel="noopener">www.datenschutz.rlp.de</a></p>
+
+      <p class="small muted">Stand: 31. Dezember 2026</p>
     </div>
   </section>
 </Base>
+
+<style>
+  .prose { overflow-wrap: break-word; }
+  [data-fb-reset][hidden] { display: none; }
+</style>
+
+<script>
+  const KEY = 'abc-fussballde-ok';
+  const status = document.querySelector<HTMLElement>('[data-fb-status]');
+  const knopf = document.querySelector<HTMLButtonElement>('[data-fb-reset]');
+  const zeigen = () => {
+    let an = false;
+    try { an = localStorage.getItem(KEY) === '1'; } catch {}
+    if (status) status.textContent = an
+      ? 'Inhalte von fussball.de werden automatisch geladen.'
+      : 'Es ist keine Freigabe gespeichert. Inhalte von fussball.de laden erst nach deinem Klick.';
+    if (knopf) knopf.hidden = !an;
+  };
+  knopf?.addEventListener('click', () => { try { localStorage.removeItem(KEY); } catch {} zeigen(); });
+  zeigen();
+</script>
