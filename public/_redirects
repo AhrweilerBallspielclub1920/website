@@ -23,6 +23,8 @@
 /author/*                        /news                             301
 # Beitrag mit Emoji in der alten Adresse
 /2026/12/24/%f0%9f%94%b4%e2%9a%aa-caua-belizario-verstaerkt-den-abc/*   /news/caua-belizario-verstaerkt-den-abc   301
+# Entfernte Meldungen
+/news/einladung-zur-jahreshauptversammlung-am-18-november-2026   /news   301
 # Alte News-URLs: /2026/11/11/titel/ → /news/titel
 /:year/:month/:day/:slug/        /news/:slug                       301
 /:year/:month/:day/:slug         /news/:slug                       301
