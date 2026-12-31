@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Anreise from '../../components/Anreise.astro';
+import Belegungsplan from '../../components/Belegungsplan.astro';
 const zeiten = [
   ['Montag', '16:30–20:00 Uhr'], ['Dienstag', '16:30–20:00 Uhr'], ['Donnerstag', '16:30–20:00 Uhr'],
   ['Übrige Tage', 'nach Absprache'],
@@ -54,14 +55,13 @@ const mail = (betreff: string) => `mailto:info@ahrweilerbc.com?subject=${encodeU
 
   <section class="section">
     <div class="wrap stack-lg">
-      <Anreise ort="Vereinsheim am Apollinarisstadion" strasse="Kreuzstraße 108" />
-      <div class="card heim-raum" style="background:var(--creme)">
-        <div class="stack" style="gap:8px;flex:1 1 380px">
-          <h2>Mannschaftsabend, Sitzung oder Feier?</h2>
-          <p class="muted">Das Vereinsheim kannst du auch dafür anfragen. Schreib uns Datum, Uhrzeit und wie viele ihr seid.</p>
-        </div>
-        <a class="btn btn-rot" href={mail('Anfrage Belegung Vereinsheim')}>Belegung anfragen</a>
+      <div class="stack" id="belegungsplan">
+        <h2>Belegungsplan</h2>
+        <p class="muted">Mannschaftsabend, Sitzung oder Feier? Hier siehst du, wann das Vereinsheim noch frei ist, und kannst deinen Termin direkt anfragen.</p>
+        <Belegungsplan />
+        <p class="muted">Lieber per E-Mail? <a href={mail('Anfrage Belegung Vereinsheim')}>Schreib uns</a> Datum, Uhrzeit und wie viele ihr seid.</p>
       </div>
+      <Anreise ort="Vereinsheim am Apollinarisstadion" strasse="Kreuzstraße 108" />
     </div>
   </section>
 </Base>
@@ -72,6 +72,5 @@ const mail = (betreff: string) => `mailto:info@ahrweilerbc.com?subject=${encodeU
   .heim-text { justify-content: center; padding: 32px; }
   .heim-artikel { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .heim-artikel li { display: grid; place-items: center; min-height: 64px; padding: 8px; border-radius: 10px; background: var(--sand); font-weight: 600; text-align: center; }
-  .heim-raum { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; padding: 32px; }
-  @media (max-width: 859px) { .heim-zwei { grid-template-columns: 1fr; } .heim-text, .heim-raum { padding: 24px; } }
+  @media (max-width: 859px) { .heim-zwei { grid-template-columns: 1fr; } .heim-text { padding: 24px; } }
 </style>

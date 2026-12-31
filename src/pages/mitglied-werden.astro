@@ -15,18 +15,27 @@ const dokumente = [
   <section class="section">
     <div class="wrap row" style="gap:40px;align-items:flex-start">
       <div class="stack-lg" style="flex:2 1 520px">
-        <div class="grid">
-          <div class="card stack" style="gap:8px"><span class="schritt-nr">1</span><h3>Antrag ausfüllen</h3><p class="muted small">Mitgliedsantrag herunterladen, ausfüllen und unterschreiben.</p></div>
-          <div class="card stack" style="gap:8px"><span class="schritt-nr">2</span><h3>Abgeben</h3><p class="muted small">Beim Trainer abgeben oder per Post an die Geschäftsstelle.</p></div>
-          <div class="card stack" style="gap:8px"><span class="schritt-nr">3</span><h3>Loslegen</h3><p class="muted small">Die Spielberechtigung beantragen wir für dich.</p></div>
+        <div class="schritte">
+          <div class="card stack" style="gap:8px"><span class="schritt-nr">1</span><h3>Antrag ausfüllen</h3><p class="muted small">Mitgliedsantrag als PDF herunterladen und am Handy oder Computer ausfüllen.</p></div>
+          <div class="card stack" style="gap:8px"><span class="schritt-nr">2</span><h3>Unterschreiben</h3><p class="muted small">Direkt im PDF unterschreiben. Bei Minderjährigen unterschreiben die Eltern.</p></div>
+          <div class="card stack" style="gap:8px"><span class="schritt-nr">3</span><h3>Mit Foto mailen</h3><p class="muted small">Antrag und ein Foto von dir oder deinem Kind zusammen an <a href="mailto:talente@ahrweilerbc.com?subject=Mitgliedsantrag">talente@ahrweilerbc.com</a> schicken.</p></div>
+          <div class="card stack" style="gap:8px"><span class="schritt-nr">4</span><h3>Loslegen</h3><p class="muted small">Die Spielberechtigung beantragen wir für dich.</p></div>
         </div>
-        <div class="hinweis">Ziel für später: Mitgliedsantrag als Online-Formular mit SEPA-Mandat. Bis dahin bleibt das PDF.</div>
+        <div class="row">
+          <a class="btn btn-rot" href={dokumente[0].href} target="_blank" rel="noopener">Mitgliedsantrag öffnen (PDF)</a>
+          <a class="btn btn-rahmen" href="mailto:talente@ahrweilerbc.com?subject=Mitgliedsantrag">Antrag mailen</a>
+        </div>
       </div>
       <aside class="card stack" style="flex:1 1 300px;background:var(--creme)">
         <h3>Dokumente</h3>
         <ul class="liste">{dokumente.map((d) => <li><a href={d.href} target="_blank" rel="noopener">{d.titel}</a><span class="small muted">PDF</span></li>)}</ul>
-        <p class="small muted">Postanschrift: Ahrweiler BC 1920 e.V., Kreuzstraße 108, 53474 Bad Neuenahr-Ahrweiler</p>
       </aside>
     </div>
   </section>
 </Base>
+
+<style>
+  .schritte { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .schritte a { overflow-wrap: anywhere; }
+  @media (max-width: 600px) { .schritte { grid-template-columns: 1fr; } }
+</style>

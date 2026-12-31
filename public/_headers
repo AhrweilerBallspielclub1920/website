@@ -4,7 +4,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://*.fussball.de; script-src 'self' 'unsafe-inline' https://*.fussball.de; font-src 'self' https://*.fussball.de; connect-src 'self' https://*.fussball.de; frame-src https://*.fussball.de https://www.openstreetmap.org; form-action 'self'; base-uri 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://*.fussball.de; script-src 'self' 'unsafe-inline' https://*.fussball.de; font-src 'self' https://*.fussball.de; connect-src 'self' https://*.fussball.de; frame-src 'self' https://*.fussball.de https://www.openstreetmap.org; form-action 'self'; base-uri 'self'; frame-ancestors 'none'
   # VORSCHAU: beim Go-live die nächste Zeile löschen und robots.txt anpassen
   X-Robots-Tag: noindex, nofollow
 
@@ -12,6 +12,14 @@
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'self'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://unpkg.com; worker-src 'self' blob:; font-src 'self' data: https:; connect-src 'self' data: blob: https://api.github.com https://api.netlify.com https://*.githubusercontent.com https://www.githubstatus.com https://unpkg.com; frame-ancestors 'none'
   Cache-Control: no-store
+
+# Belegungsplan: Der Kalender von calendarapp.de braucht 'unsafe-eval'. Er läuft deshalb abgeschottet
+# in einem sandbox-iframe, die übrige Website behält ihre strengen Regeln.
+/embed/*
+  ! X-Frame-Options
+  X-Frame-Options: SAMEORIGIN
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; img-src data: https://app.calendarapp.de; style-src 'unsafe-inline' https://app.calendarapp.de; script-src 'unsafe-inline' 'unsafe-eval' https://app.calendarapp.de; font-src https://app.calendarapp.de; connect-src https://app.calendarapp.de; form-action 'none'; base-uri 'none'; frame-ancestors 'self'
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable

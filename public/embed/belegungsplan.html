@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Belegungsplan Vereinsheim</title>
+<style>
+  html, body { margin: 0; background: #fff; overflow-x: hidden; }
+  body { font-family: system-ui, sans-serif; color: #2a2522; }
+</style>
+</head>
+<body>
+<!-- Kalender-Kennung von der alten Seite ahrweilerbc.com/vereinsheim-belegungsplan/ -->
+<div id="inhalt"><div id="zhcal-root" data-id="e15a2d99651f9ec7d1629d3545ac2bee" data-lang="de"></div></div>
+<script>
+  var inhalt = document.getElementById('inhalt');
+  new ResizeObserver(function () {
+    parent.postMessage({ planHoehe: inhalt.scrollHeight + 8 }, '*');
+  }).observe(inhalt);
+  function planFehler() {
+    inhalt.textContent = 'Der Belegungsplan lässt sich gerade nicht laden. Bitte versuch es später noch einmal oder schreib uns eine E-Mail.';
+  }
+</script>
+<script src="https://app.calendarapp.de/loadcal.php" onerror="planFehler()"></script>
+</body>
+</html>
