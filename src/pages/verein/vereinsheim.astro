@@ -1,13 +1,75 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
+const zeiten = [
+  ['Montag', '16:30–20:00 Uhr'], ['Dienstag', '16:30–20:00 Uhr'], ['Donnerstag', '16:30–20:00 Uhr'],
+  ['Übrige Tage', 'nach Absprache'],
+];
+const angebot = [
+  { kicker: 'Für Training und Spiel', titel: 'Teamsport', text: 'Damit beim Training alle in ABC‑Farben auf dem Platz stehen.', artikel: ['Trainingsshirts', 'Trainingshosen kurz', 'Trainingshosen lang', 'Zipper'] },
+  { kicker: 'Für die Tribüne und zu Hause', titel: 'Fanshop', text: 'Für alle, die ihren Verein auch neben dem Platz zeigen wollen.', artikel: ['Trikots', 'Schals', 'Mützen', 'Gutscheine'] },
+];
+const mail = (betreff: string) => `mailto:info@ahrweilerbc.com?subject=${encodeURIComponent(betreff)}`;
 ---
-<Base title="Vereinsheim">
-  <PageHead titel="VEREINSHEIM" text="Das Jahnheim am Ahrstadion – für Mannschaftsabende, Sitzungen und Feiern." crumbs={[{ href: '/verein/vorstand', label: 'Verein' }]} />
+<Base title="Vereinsheim & Fanshop" description="Vereinsheim des Ahrweiler BC: Öffnungszeiten, Fanshop und Teamsportartikel. Montag, Dienstag und Donnerstag von 16:30 bis 20 Uhr.">
+  <PageHead titel="VEREINSHEIM & FANSHOP" text="Das Jahnheim am Ahrstadion: Treffpunkt für Teams und Familien, dazu alles in ABC‑Farben." crumbs={[{ href: '/verein/vorstand', label: 'Verein' }]} />
+
   <section class="section">
-    <div class="wrap stack-lg" style="max-width:900px">
-      <div class="hinweis"><strong>Belegungsplan:</strong> Hier kann ein Kalender eingebunden werden (z. B. ein freigegebener Google- oder Nextcloud-Kalender). Auf der alten Seite war der Plan leer.</div>
-      <p>Anfragen zur Belegung bitte an <a href="mailto:info@ahrweilerbc.com">info@ahrweilerbc.com</a>.</p>
+    <div class="wrap heim-zwei">
+      <div class="box-rot" id="oeffnungszeiten">
+        <h2>Öffnungszeiten</h2>
+        <ul class="liste heim-zeiten">{zeiten.map(([t, z]) => <li><strong>{t}</strong><span>{z}</span></li>)}</ul>
+        <a class="btn btn-hell" style="align-self:flex-start;margin-top:auto" href={mail('Termin im Vereinsheim')}>Termin absprechen</a>
+      </div>
+      <div class="card stack heim-text">
+        <span class="eyebrow">Komm vorbei</span>
+        <h2>Hier trifft sich der ABC</h2>
+        <p class="lead">Kurz vor dem Training ein Shirt holen, nach dem Spiel zusammensitzen oder einfach Hallo sagen: Im Vereinsheim bist du richtig.</p>
+        <p class="muted">Du schaffst es nicht zu den festen Zeiten? Schreib uns, dann finden wir einen Termin.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-creme" id="fanshop">
+    <div class="wrap stack-lg">
+      <div class="stack" style="gap:8px">
+        <span class="eyebrow">Verkauf im Vereinsheim</span>
+        <h2>Zeig deine Farben</h2>
+        <p class="lead">Während der Öffnungszeiten bekommst du bei uns Teamsport- und Fanartikel.</p>
+      </div>
+      <div class="heim-zwei">
+        {angebot.map((a) => (
+          <div class="card stack" style="border-top:3px solid var(--gold);padding:26px">
+            <span class="eyebrow">{a.kicker}</span>
+            <h3 class="display" style="font-size:36px;color:var(--rot)">{a.titel}</h3>
+            <p class="muted">{a.text}</p>
+            <ul class="heim-artikel">{a.artikel.map((x) => <li>{x}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+      <p class="muted">Du suchst etwas anderes oder brauchst Ausrüstung für dein ganzes Team? <a href={mail('Fanshop und Teamsport')}>Frag kurz per E-Mail an</a>, dann können wir uns darauf einstellen.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="card heim-raum" style="background:var(--creme)">
+        <div class="stack" style="gap:8px;flex:1 1 380px">
+          <h2>Mannschaftsabend, Sitzung oder Feier?</h2>
+          <p class="muted">Das Vereinsheim kannst du auch dafür anfragen. Schreib uns Datum, Uhrzeit und wie viele ihr seid.</p>
+        </div>
+        <a class="btn btn-rot" href={mail('Anfrage Belegung Vereinsheim')}>Belegung anfragen</a>
+      </div>
     </div>
   </section>
 </Base>
+
+<style>
+  .heim-zwei { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .heim-zeiten li { border-color: rgba(255, 255, 255, .25); font-size: 18px; }
+  .heim-text { justify-content: center; padding: 32px; }
+  .heim-artikel { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .heim-artikel li { display: grid; place-items: center; min-height: 64px; padding: 8px; border-radius: 10px; background: var(--sand); font-weight: 600; text-align: center; }
+  .heim-raum { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; padding: 32px; }
+  @media (max-width: 859px) { .heim-zwei { grid-template-columns: 1fr; } .heim-text, .heim-raum { padding: 24px; } }
+</style>
