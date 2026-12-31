@@ -18,7 +18,24 @@ const plaetze = [
           </div>
         ))}
       </div>
-      <div class="hinweis"><strong>Anfahrt &amp; Parken:</strong> [Adresse für Navi, Parkmöglichkeiten und Bushaltestelle ergänzen]</div>
+      <div class="stack" id="anreise">
+        <h2>Ort &amp; Anreise</h2>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+          <div class="card stack">
+            <h3>Apollinarisstadion</h3>
+            <p>Kreuzstraße 110<br />53474 Bad Neuenahr-Ahrweiler</p>
+            <p><a href="https://www.google.com/maps/dir/?api=1&destination=Apollinarisstadion%2C+Kreuzstra%C3%9Fe+110%2C+53474+Bad+Neuenahr-Ahrweiler" target="_blank" rel="noopener">Route planen (Google Maps)</a></p>
+          </div>
+          <div class="card stack">
+            <h3>Mit dem Auto</h3>
+            <p>A61 bis zum Autobahndreieck Bad Neuenahr-Ahrweiler, dann über die A573 in die Stadt.</p>
+          </div>
+          <div class="card stack">
+            <h3>Mit Bus &amp; Bahn</h3>
+            <p>Nächster Bahnhof: Bad Neuenahr (Ahrtalbahn).</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 </Base>
