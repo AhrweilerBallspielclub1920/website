@@ -8,7 +8,7 @@ import { initialen } from '../../lib/utils';
   <PageHead titel="VORSTAND" text="Die Menschen, die den Ahrweiler BC ehrenamtlich führen." crumbs={[{ href: '/verein/vorstand', label: 'Verein' }]} />
   <section class="section">
     <div class="wrap stack-lg">
-      <div class="bild-platzhalter" style="height:320px">Vorstandsfoto</div>
+      <img id="vorstandsfoto" src="/uploads/vorstand.webp" srcset="/uploads/vorstand-klein.webp 1000w, /uploads/vorstand.webp 2000w" sizes="(max-width: 1240px) 94vw, 1192px" width="2000" height="976" alt="Gruppenfoto des Vorstands des Ahrweiler BC" style="display:block;width:100%;height:auto;border-radius:12px" />
       <div class="grid">
         {vorstand.mitglieder.map((m) => (
           <div class="card person"><span class="avatar" aria-hidden="true">{initialen(m.name)}</span><div class="stack" style="gap:0"><strong>{m.name}</strong><span class="small muted">{m.rolle}</span></div></div>
