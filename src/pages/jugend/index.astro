@@ -30,6 +30,17 @@ import Ausbildungsweg from '../../components/Ausbildungsweg.astro';
         <h2>Der Weg durch unsere Jugend</h2>
       </div>
       <Ausbildungsweg />
+      <div class="card anderer-weg" id="andere-wege">
+        <div class="stack" style="gap:8px">
+          <span class="eyebrow">Auch das gehört dazu</span>
+          <h3 class="display" style="font-size:32px">Wenn dein Weg woanders weitergeht</h3>
+        </div>
+        <div class="stack" style="gap:12px">
+          <p>Manchmal steigen die Anforderungen schneller, als es gerade passt. Manchmal fehlt die Zeit, oder deine Ziele ändern sich. Dann setzen wir uns mit dir und deinen Eltern zusammen und finden eine gute Lösung.</p>
+          <p>Wir suchen ein Team, bei dem Niveau, Trainingsumfang und Spielzeit stimmen: bei uns oder bei einem Nachbarverein. Zu den Vereinen in der Umgebung haben wir exzellente Kontakte.</p>
+          <p><strong>Denn jeder spielt dort, wo es sportlich für ihn passt: gefordert, aber nicht überfordert.</strong></p>
+        </div>
+      </div>
     </div>
   </section>
   <section class="section">
@@ -53,3 +64,8 @@ import Ausbildungsweg from '../../components/Ausbildungsweg.astro';
     </div>
   </section>
 </Base>
+
+<style>
+  .anderer-weg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 20px 40px; padding: 32px; border-top: 3px solid var(--gold); }
+  @media (max-width: 859px) { .anderer-weg { grid-template-columns: 1fr; padding: 24px; } }
+</style>
