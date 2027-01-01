@@ -1,0 +1,87 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+const aufgaben = [
+  { titel: 'Trainerinnen und Trainer', text: 'Du gibst dein Wissen weiter und machst aus vielen Einzelnen ein Team.' },
+  { titel: 'Betreuerinnen und Betreuer', text: 'Du hältst alles rund ums Team zusammen und hast für alle ein offenes Ohr.' },
+  { titel: 'Zeugwarte', text: 'Trikots, Bälle, Hütchen: Mit dir ist alles da, wenn es losgeht.' },
+  { titel: 'Geschäftsstelle', text: 'Du organisierst gern? Dann hältst du den Verein im Hintergrund am Laufen.' },
+  { titel: 'Schiedsrichterinnen und Schiedsrichter', text: 'Ohne dich kein Spiel. Beim Einstieg helfen wir dir.' },
+  { titel: 'Turniere und Feste', text: 'Ob AhrtalCup oder Ferienfreizeit: Du packst mit an, wenn viele kommen.' },
+  { titel: 'Fotos und Berichte', text: 'Du zeigst, was bei uns los ist, mit Kamera, Text oder auf Social Media.' },
+  { titel: 'Vereinsheim und Fanshop', text: 'Du sorgst dafür, dass sich bei uns alle willkommen fühlen.' }
+];
+const auswahl = [...aufgaben.map((a) => a.titel), 'Ich habe eine eigene Idee', 'Weiß ich noch nicht'];
+---
+<Base title="Ehrenamtl-ICH">
+  <PageHead titel="EHRENAMTL-ICH" text="Große Ziele brauchen Menschen, die sagen: Das mache ich!" crumbs={[{ href: '/verein/vorstand', label: 'Verein' }]} />
+
+  <section class="section">
+    <div class="wrap geschichte">
+      <div class="stack">
+        <span class="eyebrow">Werde Teil davon</span>
+        <h2>Hier wächst etwas</h2>
+        <p class="lead">Der ABC entwickelt sich zum Nachwuchsförderzentrum der Region.</p>
+        <p>Kinder und Jugendliche aus dem Ahrtal sollen hier groß werden können: von den ersten Schritten bei den Bambini bis in die erste Mannschaft.</p>
+        <p>So etwas entsteht nicht auf dem Papier. Es wird von Menschen und guten Ideen getragen. Von allen, die nach Feierabend auf dem Platz stehen, Trikots sortieren, Spiele pfeifen oder einfach fragen: Wo kann ich helfen?</p>
+        <p><strong>Genau da kommst du ins Spiel.</strong></p>
+        <a class="btn btn-rot" style="align-self:flex-start" href="#mitmachen">Ich mache mit</a>
+      </div>
+      <img src="/uploads/trainer-und-betreuer.webp" srcset="/uploads/trainer-und-betreuer-klein.webp 1000w, /uploads/trainer-und-betreuer.webp 2000w" sizes="(max-width: 899px) 94vw, 620px" width="2000" height="976" alt="Gruppenfoto der Trainer und Betreuer des Ahrweiler BC" />
+    </div>
+  </section>
+
+  <section class="section section-creme" id="aufgaben">
+    <div class="wrap stack-lg">
+      <div class="stack" style="gap:8px">
+        <span class="eyebrow">Von der ersten Mannschaft bis zu den Bambini</span>
+        <h2>Wen wir suchen</h2>
+      </div>
+      <div class="aufgaben">
+        {aufgaben.map((a) => <div class="card stack"><h3>{a.titel}</h3><p class="muted small">{a.text}</p></div>)}
+      </div>
+      <p class="lead">Deine Aufgabe ist nicht dabei? Gute Ideen sind bei uns immer willkommen.</p>
+    </div>
+  </section>
+
+  <section class="section" id="mitmachen">
+    <div class="wrap row" style="gap:40px;align-items:flex-start">
+      <form name="ehrenamt" method="POST" action="/danke" data-netlify="true" netlify-honeypot="bot-field" class="stack" style="flex:2 1 520px;min-width:0">
+        <input type="hidden" name="form-name" value="ehrenamt" />
+        <input type="hidden" name="subject" value="Ehrenamt-Anfrage" />
+        <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+        <h2>Ich bin dabei</h2>
+        <fieldset class="auswahl">
+          <legend>Was kannst du dir vorstellen? (optional)</legend>
+          {auswahl.map((i) => <label class="check"><input type="checkbox" name="interesse" value={i} /> <span>{i}</span></label>)}
+        </fieldset>
+        <div class="form-grid">
+          <div class="feld"><label for="e-name">Name</label><input id="e-name" name="name" required autocomplete="name" /></div>
+          <div class="feld"><label for="e-mail">E-Mail</label><input id="e-mail" type="email" name="email" required autocomplete="email" /></div>
+          <div class="feld"><label for="e-tel">Telefon (optional)</label><input id="e-tel" type="tel" name="telefon" autocomplete="tel" /></div>
+        </div>
+        <div class="feld"><label for="e-nachricht">Nachricht (optional)</label><textarea id="e-nachricht" name="nachricht"></textarea></div>
+        <label class="check"><input type="checkbox" name="einwilligung" value="ja" required /> <span>Ich bin einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage verarbeitet werden. Mehr in der <a href="/datenschutz">Datenschutzerklärung</a>.</span></label>
+        <button class="btn btn-rot" type="submit" style="align-self:flex-start">Ich mache mit</button>
+      </form>
+      <aside class="card stack" style="flex:1 1 280px;gap:10px;background:var(--creme)">
+        <span class="eyebrow">Dein Ansprechpartner</span>
+        <div><h3>Gerd Treffer</h3><span class="muted small">Präsident</span></div>
+        <p>Du weißt noch nicht, was zu dir passt? Kein Problem. Melde dich einfach, den Rest besprechen wir zusammen.</p>
+        <a href="mailto:info@ahrweilerbc.com?subject=Ehrenamt" style="align-self:flex-start">info@ahrweilerbc.com</a>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .geschichte { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: center; }
+  .geschichte img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .aufgaben { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 20px; }
+  .aufgaben .card { border-top: 3px solid var(--gold); gap: 8px; }
+  .auswahl { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; }
+  .auswahl legend { padding: 0; margin-bottom: 10px; font-weight: 600; }
+  @media (max-width: 1099px) { .aufgaben { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 899px) { .geschichte { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+  @media (max-width: 599px) { .aufgaben, .auswahl { grid-template-columns: minmax(0, 1fr); } .aufgaben { gap: 12px; grid-auto-rows: auto; } }
+</style>
