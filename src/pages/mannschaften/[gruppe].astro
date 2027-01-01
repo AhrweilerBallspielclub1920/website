@@ -4,6 +4,7 @@ import PageHead from '../../components/PageHead.astro';
 import NewsCard from '../../components/NewsCard.astro';
 import FussballWidget from '../../components/FussballWidget.astro';
 import FussballWidgetScript from '../../components/FussballWidgetScript.astro';
+import vorstand from '../../data/vorstand.json';
 import { getCollection } from 'astro:content';
 import { alleNews, initialen } from '../../lib/utils';
 
@@ -18,6 +19,8 @@ export async function getStaticPaths() {
 const { gruppe, teams } = Astro.props;
 const g = gruppe.data;
 const jugend = g.bereich === 'Jugend';
+// „B-Jugend“ in vorstand.json gehört zur Gruppe „b-junioren“
+const manager = jugend ? vorstand.jahrgangsmanager.filter((m) => m.rolle.trim().toLowerCase().startsWith(gruppe.id.slice(0, 2))) : [];
 const news = await alleNews();
 const berichteFuer = (name: string) => news.filter((n) => n.data.team === name).slice(0, 3);
 ---
@@ -30,6 +33,16 @@ const berichteFuer = (name: string) => news.filter((n) => n.data.team === name).
     )}
   </PageHead>
   <div class="wrap">
+    {manager.length > 0 && (
+      <div class="row" style="gap:12px;padding-top:40px">
+        {manager.map((m) => (
+          <div class="card person" style="padding:14px 24px 14px 14px">
+            <span class="avatar" aria-hidden="true">{initialen(m.name)}</span>
+            <div class="stack" style="gap:0"><strong>{m.name}</strong><span class="small muted">Jahrgangsmanager {m.rolle}</span></div>
+          </div>
+        ))}
+      </div>
+    )}
     {teams.map((t) => {
       const d = t.data;
       const berichte = berichteFuer(d.name);
