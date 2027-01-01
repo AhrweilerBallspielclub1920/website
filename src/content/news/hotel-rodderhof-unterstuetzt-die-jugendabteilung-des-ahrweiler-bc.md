@@ -2,7 +2,7 @@
 title: "Hotel Rodderhof unterstützt die Jugendabteilung des Ahrweiler BC"
 date: 2026-12-20
 kategorie: Jugend
-teaser: "Der Ahrweiler BC erhält großzügige Unterstützung für seine Nachwuchsarbeit: Daniel Hempen, Geschäftsführer des Hotels Rodderhof in Ahrweiler, unterstützt die Jugendabteilung des Vereins mit einer …"
+teaser: "Daniel Hempen, Geschäftsführer des Hotels Rodderhof, unterstützt unsere Jugendabteilung mit einer Spende."
 bild: /uploads/news/hotel-rodderhof-unterstuetzt-die-jugendabteilung-des-ahrweiler-bc.webp
 autor: Ahrweiler BC
 ---

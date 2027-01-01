@@ -1,5 +1,5 @@
 ---
-title: "E3 der Ahrweiler BC beendet die Hinrunde als Tabellendritter"
+title: "E3 des Ahrweiler BC beendet die Hinrunde als Tabellendritter"
 date: 2026-12-14
 kategorie: Jugend
 team: E3

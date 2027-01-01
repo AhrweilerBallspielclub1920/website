@@ -1,13 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-// PDFs beim Umzug nach public/downloads/ kopieren, dann Links unten auf /downloads/... umstellen.
-const alt = 'https://ahrweilerbc.com/wp-content/uploads';
 const dokumente = [
-  { titel: 'Mitgliedsantrag 2026', href: `${alt}/2026/10/Mitgliedsantrag2026.pdf` },
-  { titel: 'Beitragsordnung 2026', href: `${alt}/2026/10/Beitragsordnung2026.pdf` },
-  { titel: 'Satzung', href: `${alt}/2023/04/Neufassung_Satzung_Stand_20231002.pdf` },
-  { titel: 'ABC Magazin 7.2', href: `${alt}/2024/05/ABC_Umbruch-2024-homepage-1.pdf` }
+  { titel: 'Mitgliedsantrag 2026', href: `/dokumente/mitgliedsantrag-2026.pdf` },
+  { titel: 'Beitragsordnung 2026', href: `/dokumente/beitragsordnung-2026.pdf` },
+  { titel: 'Satzung', href: `/dokumente/satzung.pdf` },
+  { titel: 'ABC Magazin 7.2', href: `/dokumente/abc-magazin-7-2.pdf` }
 ];
 ---
 <Base title="Mitglied werden">
