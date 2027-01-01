@@ -105,7 +105,7 @@ const weiter = [
   .zurueck { display: inline-block; padding: 10px 0; margin-bottom: 14px; font-weight: 600; }
   .artikel { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; }
   .titelbild { display: block; width: 100%; max-height: 560px; object-fit: cover; border-radius: 12px; }
-  .prose { max-width: none; text-align: justify; hyphens: auto; overflow-wrap: break-word; }
+  .prose { max-width: none; text-align: justify; -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word; }
   .prose :global(h2), .prose :global(h3) { text-align: left; }
   .blaettern { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .blaettern .card { gap: 4px; overflow-wrap: break-word; }
@@ -129,9 +129,7 @@ const weiter = [
     .artikel { grid-template-columns: minmax(0, 1fr); }
     .weiter { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   }
-  /* Schmale Zeilen: Blocksatz reißt dort Lücken, deshalb linksbündig */
   @media (max-width: 599px) {
-    .prose { text-align: left; hyphens: manual; }
     .blaettern, .weiter { grid-template-columns: minmax(0, 1fr); }
     .aelter { grid-column: 1; }
   }
