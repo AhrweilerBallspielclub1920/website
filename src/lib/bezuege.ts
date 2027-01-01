@@ -11,7 +11,7 @@ const themen: { muster: RegExp; bezug: Bezug }[] = [
   { muster: /Ehrenamt|ehrenamtlich|Helfer/i, bezug: { href: '/verein/ehrenamt', titel: 'Ehrenamtl-ICH', text: 'Mach mit beim ABC' } },
   { muster: /Nachwuchs|Jugendabteilung|Jugendarbeit|Jugendförderung|Jugendmannschaften/i, bezug: { href: '/jugend', titel: 'Unsere Jugend', text: 'So bilden wir aus' } },
   { muster: /Sponsor|Partner|Spende|Unterstützer/i, bezug: { href: '/sponsoren', titel: 'Sponsoren', text: 'Sie unterstützen den ABC' } },
-  { muster: /Apollinaris|Kunstrasen|Mittelplatz|Westplatz/i, bezug: { href: '/verein/stadion', titel: 'Stadion & Plätze', text: 'Anfahrt und Plätze' } },
+  { muster: /Apollinaris|Mittelplatz|Westplatz/i, bezug: { href: '/verein/stadion', titel: 'Stadion & Plätze', text: 'Anfahrt und Plätze' } },
   { muster: /Vorstand|Präsident/i, bezug: { href: '/verein/vorstand', titel: 'Vorstand', text: 'Die Menschen hinter dem ABC' } }
 ];
 

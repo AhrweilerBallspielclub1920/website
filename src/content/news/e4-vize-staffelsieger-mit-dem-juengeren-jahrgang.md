@@ -10,8 +10,14 @@ entwurf: false
 autor: Thomas Lorenz
 ---
 
-Die E4 von Trainer Kai Wolbeck beendet die Herbstrunde mit einem 9:1 bei der JSG Vulkaneifel Ettringen II und wird Vizemeister ihrer Staffel – obwohl das Team mit dem Jahrgang 2018 gegen ältere Gegner spielt. Die E4 stellt die beste Offensive der Staffel.
+Kottenheim. Die E4 hat ihre Herbstrunde mit einem 9:1 bei der JSG Vulkaneifel Ettringen II beendet. Gespielt wurde am Freitagabend, 6. November, auf dem Kunstrasen des Waldstadions in Kottenheim. Mit dem Sieg am letzten Spieltag ist die Mannschaft von Kai Wolbeck Vize ihrer Staffel.
 
-Wir suchen weitere talentierte Spielerinnen und Spieler des Jahrgangs 2018: [talente@ahrweilerbc.com](mailto:talente@ahrweilerbc.com).
+Das ist mehr, als es auf den ersten Blick scheint. Die E4 ist ein reiner 2018er Jahrgang und vom Alter her eigentlich noch F-Jugend. In der Liga spielt sie gegen Kinder, die ein bis zwei Jahre älter sind. Nach fünf Spielen hat sie 9 Punkte und 36:14 Tore. Damit stellt sie die beste Offensive der Staffel, und nur Meister Bachem/Walporzheim hat genauso wenige Gegentore kassiert. Von Spiel zu Spiel war eine Steigerung zu sehen.
 
-*[Kurzfassung für die Vorschau – der Originaltext wird beim Import aus WordPress übernommen.]*
+Viel Pause gab es nicht. Schon am Sonntag darauf stand ein Spieltag der Bonner Liga an, diesmal bei der U10 der Grafschafter SG. Bei dem sehr gut organisierten Leistungsvergleich spielte die E4 dreimal über insgesamt 30 Minuten. Gegen die ebenfalls ambitionierten Grafschafter 1 gewann sie noch deutlich, gegen Grafschaft 2 fehlte in der ersten Hälfte oft die Konzentration. Nach der Pause steigerte sich die Mannschaft und gewann am Ende 5:2. Zum Schluss wartete mit der U9 aus Friesdorf der stärkste Gegner des Tages. Mal hatte die eine, mal die andere Mannschaft mehr vom Spiel, keine konnte sich absetzen. Am Ende stand ein 5:5, mit dem die E4 kämpferisch und spielerisch zufrieden sein kann.
+
+Am Samstag, 14. November, fährt die E4 zum Leistungsvergleich bei der Hertha in Buschhoven. Danach beginnt die Hallensaison. Bis Karneval stehen zehn Hallenturniere an.
+
+Wir suchen weitere richtig gute 2018er Jungs und Mädels für die weitere Entwicklung unseres Kaders. Meldet euch bei dem Team im Ahrtal: [talente@ahrweilerbc.com](mailto:talente@ahrweilerbc.com)
+
+zusammen.immer.abc

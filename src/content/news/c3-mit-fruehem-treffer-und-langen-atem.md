@@ -10,8 +10,12 @@ entwurf: false
 autor: Thomas Lorenz
 ---
 
-Die C3 hat am 7. November bei der JSG Vulkaneifel Mendig mit 2:0 gewonnen. Anton Appl traf früh in der 5. Minute, Gabriel Alchanaa legte kurz nach der Pause nach. Elf Minuten Nachspielzeit überstand die Mannschaft mit derselben Elf, die begonnen hatte. Torwart und Kapitän Luca Kramer blieb ohne Gegentor.
+Mendig. Für die C3 ging es am Samstag, 7. November, zur JSG Vulkaneifel Mendig. Auf dem Kunstrasen des Junglas-Baumaschinen-Stadions gewann die Mannschaft von Alexander Blauhut und Cristiano Schulze vor 50 Zuschauern mit 2:0.
 
-Mit 14 Punkten steht die C3 auf Platz fünf der Kreisoberliga. Am Samstag, 14. November, um 16:30 Uhr kommt Tabellenführer JSG Elztal Maifeld.
+Der Start hätte kaum besser laufen können. Schon in der fünften Minute traf Anton Appl zur Führung. Die Gastgeber wechselten bis zur Pause dreimal, an der knappen Führung änderte das nichts. Kurz nach dem Wiederanpfiff erhöhte Gabriel Alchanaa auf 2:0 (49.). Danach ging es vor allem ums Verteidigen, und das zog sich: Schiedsrichter Tim Schmitz ließ in der zweiten Halbzeit elf Minuten nachspielen. Die C3 brachte das Ergebnis mit genau den elf Spielern über die Zeit, mit denen sie angefangen hatte. Torwart und Kapitän Luca Kramer blieb ohne Gegentor.
 
-*[Kurzfassung für die Vorschau – der Originaltext wird beim Import aus WordPress übernommen.]*
+„Elf Minuten Nachspielzeit fühlen sich wie eine weitere Halbzeit an“, sagte Trainer Alexander Blauhut. „Die Jungs haben das gemeinsam durchgezogen, darauf bin ich stolz.“
+
+Es ist der vierte Saisonsieg. Mit 14 Punkten aus 13 Spielen steht die C3 auf Platz fünf der Kreisoberliga, drei Punkte hinter der JSG Zissen Oberzissen auf Rang vier.
+
+Jetzt wartet eine echte Prüfung. Am Samstag, 14. November, empfängt die C3 um 16:30 Uhr den Spitzenreiter JSG Elztal Maifeld, der in 13 Spielen noch ungeschlagen ist.
