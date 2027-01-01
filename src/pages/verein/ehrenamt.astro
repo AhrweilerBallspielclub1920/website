@@ -8,7 +8,6 @@ const aufgaben = [
   { titel: 'Geschäftsstelle', text: 'Du organisierst gern? Dann hältst du den Verein im Hintergrund am Laufen.' },
   { titel: 'Schiedsrichterinnen und Schiedsrichter', text: 'Ohne dich kein Spiel. Beim Einstieg helfen wir dir.' },
   { titel: 'Turniere und Feste', text: 'Ob AhrtalCup oder Ferienfreizeit: Du packst mit an, wenn viele kommen.' },
-  { titel: 'Fotos und Berichte', text: 'Du zeigst, was bei uns los ist, mit Kamera, Text oder auf Social Media.' },
   { titel: 'Vereinsheim und Fanshop', text: 'Du sorgst dafür, dass sich bei uns alle willkommen fühlen.' }
 ];
 const auswahl = [...aufgaben.map((a) => a.titel), 'Ich habe eine eigene Idee', 'Weiß ich noch nicht'];
@@ -39,8 +38,8 @@ const auswahl = [...aufgaben.map((a) => a.titel), 'Ich habe eine eigene Idee', '
       </div>
       <div class="aufgaben">
         {aufgaben.map((a) => <div class="card stack"><h3>{a.titel}</h3><p class="muted small">{a.text}</p></div>)}
+        <div class="card stack"><h3>Deine eigene Idee</h3><p class="muted small">Deine Aufgabe ist nicht dabei? Gute Ideen sind bei uns immer willkommen.</p></div>
       </div>
-      <p class="lead">Deine Aufgabe ist nicht dabei? Gute Ideen sind bei uns immer willkommen.</p>
     </div>
   </section>
 
