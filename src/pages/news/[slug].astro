@@ -4,29 +4,135 @@ import PageHead from '../../components/PageHead.astro';
 import NewsCard from '../../components/NewsCard.astro';
 import { render } from 'astro:content';
 import { alleNews, datum } from '../../lib/utils';
+import { bezuege } from '../../lib/bezuege';
 
 export async function getStaticPaths() {
   const news = await alleNews();
-  return news.map((n) => ({ params: { slug: n.id }, props: { eintrag: n, weitere: news.filter((x) => x.id !== n.id).slice(0, 3) } }));
+  return news.map((n, i) => {
+    const andere = news.filter((x) => x.id !== n.id);
+    // Unten: Passendes zum selben Team oder Bereich. Neben dem Foto: die neuesten übrigen News.
+    const nah = [
+      ...andere.filter((x) => n.data.team && x.data.team === n.data.team),
+      ...andere.filter((x) => x.data.kategorie === n.data.kategorie),
+      ...andere
+    ];
+    const passend = [...new Set(nah)].slice(0, 4);
+    const neueste = andere.filter((x) => !passend.includes(x)).slice(0, 5);
+    return { params: { slug: n.id }, props: { eintrag: n, passend, neueste, neuer: news[i - 1], aelter: news[i + 1] } };
+  });
 }
-const { eintrag, weitere } = Astro.props;
+const { eintrag, passend, neueste, neuer, aelter } = Astro.props;
 const { Content } = await render(eintrag);
 const d = eintrag.data;
+const { haupt, links } = await bezuege(eintrag);
+const weiter = [
+  { href: '/mannschaften', titel: 'Mannschaften', text: 'Alle Teams, Trainer und Tabellen' },
+  { href: '/jugend/probetraining', titel: 'Probetraining', text: 'Komm vorbei und spiel mit' },
+  { href: '/verein/ehrenamt', titel: 'Ehrenamtl-ICH', text: 'Werde Teil des ABC' },
+  { href: '/mitglied-werden', titel: 'Mitglied werden', text: 'In vier Schritten dabei' }
+];
 ---
 <Base title={d.title} description={d.teaser} aktiv="news">
   <PageHead titel={d.title} crumbs={[{ href: '/news', label: 'News' }]}>
-    <p class="small" style="font-size:15px">{d.team ?? d.kategorie} · {datum(d.date, { day: '2-digit', month: 'long', year: 'numeric' })} · {d.autor}</p>
+    <p class="small" style="font-size:15px">{d.team || d.kategorie} · {datum(d.date, { day: '2-digit', month: 'long', year: 'numeric' })} · {d.autor}</p>
   </PageHead>
-  <section class="section">
-    <div class="wrap stack-lg">
-      {d.bild && <img src={d.bild} alt="" style="border-radius:12px;max-height:520px;object-fit:cover;width:100%" />}
-      <article class="prose"><Content /></article>
+  <section class="section" style="padding-top:28px">
+    <div class="wrap">
+      <a class="zurueck" href="/news">← Alle News</a>
+      <div class="artikel">
+        <div class="stack-lg" style="min-width:0">
+          {d.bild && <img class="titelbild" src={d.bild} alt="" />}
+          <article class="prose"><Content /></article>
+          <nav class="blaettern" aria-label="Weitere Artikel">
+            {neuer && <a class="card card-link" href={`/news/${neuer.id}`} rel="prev"><span class="small muted">← Neuerer Artikel</span><strong>{neuer.data.title}</strong></a>}
+            {aelter && <a class="card card-link aelter" href={`/news/${aelter.id}`} rel="next"><span class="small muted">Älterer Artikel →</span><strong>{aelter.data.title}</strong></a>}
+          </nav>
+        </div>
+        <aside class="stack-lg">
+          {(haupt || links.length > 0) && (
+            <div class="stack" style="gap:12px">
+              <h2 class="seitentitel">Zum Thema</h2>
+              {haupt && (
+                <a class="card card-link teamkarte" href={haupt.href}>
+                  {haupt.bild && <img src={haupt.bild} alt="" loading="lazy" />}
+                  <span><strong>{haupt.titel}</strong><span class="small muted">{haupt.text}</span></span>
+                  <span class="pfeil" aria-hidden="true">→</span>
+                </a>
+              )}
+              {links.map((l) => (
+                <a class="card card-link themenlink" href={l.href}>
+                  <span><strong>{l.titel}</strong><span class="small muted">{l.text}</span></span>
+                  <span class="pfeil" aria-hidden="true">→</span>
+                </a>
+              ))}
+            </div>
+          )}
+          <div class="stack" style="gap:12px">
+            <h2 class="seitentitel">Neueste News</h2>
+            <ul class="newsliste">
+              {neueste.map((n) => (
+                <li><a href={`/news/${n.id}`}>
+                  {n.data.bild && <img src={n.data.bild} alt="" loading="lazy" />}
+                  <span><span class="small muted">{n.data.team || n.data.kategorie} · {datum(n.data.date)}</span><strong>{n.data.title}</strong></span>
+                </a></li>
+              ))}
+            </ul>
+          </div>
+        </aside>
+      </div>
     </div>
   </section>
   <section class="section section-creme">
     <div class="wrap stack-lg">
-      <h2>Weitere News</h2>
-      <div class="grid">{weitere.map((n) => <NewsCard eintrag={n} />)}</div>
+      <div class="row between">
+        <h2>Das könnte dich auch interessieren</h2>
+        <a href="/news">Alle News →</a>
+      </div>
+      <div class="grid">{passend.map((n) => <NewsCard eintrag={n} />)}</div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap stack-lg">
+      <h2>Entdecke den ABC</h2>
+      <div class="weiter">
+        {weiter.map((w) => <a class="card card-link" href={w.href} style="border-top:3px solid var(--gold);gap:4px"><h3 style="white-space:nowrap">{w.titel}</h3><span class="small muted">{w.text}</span></a>)}
+      </div>
     </div>
   </section>
 </Base>
+
+<style>
+  .zurueck { display: inline-block; padding: 10px 0; margin-bottom: 14px; font-weight: 600; }
+  .artikel { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; }
+  .titelbild { display: block; width: 100%; max-height: 560px; object-fit: cover; border-radius: 12px; }
+  .prose { max-width: none; text-align: justify; hyphens: auto; overflow-wrap: break-word; }
+  .prose :global(h2), .prose :global(h3) { text-align: left; }
+  .blaettern { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .blaettern .card { gap: 4px; overflow-wrap: break-word; }
+  .aelter { grid-column: 2; text-align: right; }
+  .seitentitel { font-size: 26px; }
+  .teamkarte, .themenlink { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 16px; }
+  .teamkarte { padding: 0 16px 14px; overflow: hidden; }
+  .teamkarte img { grid-column: 1 / -1; display: block; width: calc(100% + 32px); max-width: none; margin: 0 -16px; aspect-ratio: 2.05; object-fit: cover; }
+  .teamkarte:not(:has(img)) { padding-top: 14px; }
+  .teamkarte > span:first-of-type, .themenlink > span:first-child { display: grid; gap: 2px; }
+  .pfeil { color: var(--rot); font-weight: 600; }
+  .newsliste { list-style: none; margin: 0; padding: 0; display: grid; }
+  .newsliste li + li { border-top: 1px solid var(--linie); }
+  .newsliste a { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 14px; padding: 12px 0; color: var(--text); }
+  .newsliste a:hover strong { color: var(--rot); }
+  .newsliste img { width: 88px; height: 66px; object-fit: cover; border-radius: 8px; }
+  .newsliste strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; font-size: 15px; line-height: 1.35; overflow-wrap: break-word; }
+  .newsliste a > span { display: grid; gap: 2px; align-content: start; }
+  .weiter { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  @media (max-width: 999px) {
+    .artikel { grid-template-columns: minmax(0, 1fr); }
+    .weiter { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  }
+  /* Schmale Zeilen: Blocksatz reißt dort Lücken, deshalb linksbündig */
+  @media (max-width: 599px) {
+    .prose { text-align: left; hyphens: manual; }
+    .blaettern { grid-template-columns: minmax(0, 1fr); }
+    .aelter { grid-column: 1; }
+  }
+</style>
