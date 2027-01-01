@@ -23,11 +23,16 @@
 /author/*                        /news                             301
 # Kurzadresse
 /ehrenamt                        /verein/ehrenamt                  301
-# Beitrag mit Emoji in der alten Adresse
-/2026/12/24/%f0%9f%94%b4%e2%9a%aa-caua-belizario-verstaerkt-den-abc/*   /news/caua-belizario-verstaerkt-den-abc   301
-/2026/12/24/🔴⚪-caua-belizario-verstaerkt-den-abc/*   /news/caua-belizario-verstaerkt-den-abc   301
-/2026/10/23/%f0%9f%94%b4%e2%9a%aa%ef%b8%8f-dein-verein-deine-leidenschaft-deine-story-wir-suchen-vielleicht-genau-dich/*   /news/danke-martin-brand   301
-/2026/10/23/🔴⚪️-dein-verein-deine-leidenschaft-deine-story-wir-suchen-vielleicht-genau-dich/*   /news/danke-martin-brand   301
+# Zwei Beiträge haben Emojis in der alten Adresse, darauf passt bei Netlify keine eigene Regel.
+# Deshalb: erst die übrigen Beiträge des Tages, dann alles andere von diesem Tag.
+/2026/12/24/*   /news/caua-belizario-verstaerkt-den-abc   301
+/2026/10/23/die-un-a-aufhaltbaren-drei-minuten-zwei-tore-eine-runde-weiter/*   /news/die-un-a-aufhaltbaren-drei-minuten-zwei-tore-eine-runde-weiter   301
+/2026/10/23/d1-findet-die-richtige-antwort-im-pokal-fuenf-tore-null-gegentore-eine-runde-weiter/*   /news/d1-findet-die-richtige-antwort-im-pokal-fuenf-tore-null-gegentore-eine-runde-weiter   301
+/2026/10/23/joker-abend-am-mittelplatz-die-d2-zieht-in-die-naechste-runde-ein/*   /news/joker-abend-am-mittelplatz-die-d2-zieht-in-die-naechste-runde-ein   301
+/2026/10/23/seit-mehr-als-zehn-jahren-verbunden-bmw-autohaus-baum-erweitert-engagement-beim-ahrweiler-bc/*   /news/seit-mehr-als-zehn-jahren-verbunden-bmw-autohaus-baum-erweitert-engagement-beim-ahrweiler-bc   301
+/2026/10/23/dreimal-max-a-team-schlaegt-eisbachtal-30/*   /news/dreimal-max-a-team-schlaegt-eisbachtal-30   301
+/2026/10/23/ergebnismeldung-jugend-12-10-18-10-2026-ein-sonntag-mit-zwei-gesichtern/*   /news/ergebnismeldung-jugend-12-10-18-10-2026-ein-sonntag-mit-zwei-gesichtern   301
+/2026/10/23/*   /news/danke-martin-brand   301
 # Alte PDF-Adressen
 /wp-content/uploads/2026/10/Mitgliedsantrag2026.pdf   /dokumente/mitgliedsantrag-2026.pdf   301
 /wp-content/uploads/2026/10/Beitragsordnung2026.pdf   /dokumente/beitragsordnung-2026.pdf   301
