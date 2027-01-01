@@ -3,7 +3,7 @@ title: "Starker Hallentest der U9 beim FC Blau-Weiß Friesdorf"
 date: 2026-12-21
 kategorie: Jugend
 team: "F1"
-teaser: "Am Samstag war unsere U9 beim vorweihnachtlichen Hallen-Leistungsvergleich des FC Blau-Weiß Friesdorf zu Gast. Mit dabei waren neben unserer U9 und Gastgeber Friesdorf auch die TuS Koblenz. …"
+teaser: "Unsere U9 war beim Hallen-Leistungsvergleich des FC Blau-Weiß Friesdorf mit der TuS Koblenz zu Gast."
 bild: /uploads/news/starker-hallentest-der-u9-beim-fc-blau-weiss-friesdorf.webp
 autor: Ahrweiler BC
 ---

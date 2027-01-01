@@ -1,5 +1,5 @@
 ---
-title: "Wichtiger Auswärtserfolg für die U23: Vier Tore von Jarzombek beim 4:3 Erfolg gegen den HSV Neuwied"
+title: "Wichtiger Auswärtserfolg für die U23: Vier Tore von Jarzombek beim 4:3-Erfolg gegen den HSV Neuwied"
 date: 2026-10-26
 kategorie: Senioren
 team: U23

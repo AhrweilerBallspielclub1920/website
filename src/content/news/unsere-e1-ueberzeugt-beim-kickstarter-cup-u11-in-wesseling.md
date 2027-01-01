@@ -3,7 +3,7 @@ title: "Unsere E1 überzeugt beim Kickstarter Cup U11 in Wesseling"
 date: 2026-12-21
 kategorie: Jugend
 team: "E1"
-teaser: "Unsere E1 nahm am Sonntag am Kickstarter Cup U11 Winter in der Sport Oase Wesseling teil. Bei einem stark besetzten Turnier mit 24 Mannschaften und drei Spielfeldern trafen wir auf zahlreiche …"
+teaser: "24 Mannschaften auf drei Spielfeldern: Unsere E1 war beim Kickstarter Cup in der Sport Oase Wesseling dabei."
 bild: /uploads/news/unsere-e1-ueberzeugt-beim-kickstarter-cup-u11-in-wesseling.webp
 autor: Ahrweiler BC
 ---

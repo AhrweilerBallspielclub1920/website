@@ -2,7 +2,7 @@
 title: "Weihnachtsbaum Verkauf des Ahrweiler BC: Ein voller Erfolg und ein starkes Zeichen gelebter Vereins gemeinschaft"
 date: 2026-12-19
 kategorie: Verein
-teaser: "Großer Andrang, fröhliche Gesichter und jede Menge vorweihnachtliche Stimmung: Der traditionelle Weihnachtsbaumverkauf des Ahrweiler BC am Sonntag, 14. Dezember, in Ramersbach war ein Fest für die …"
+teaser: "Großer Andrang und fröhliche Gesichter beim traditionellen Weihnachtsbaumverkauf in Ramersbach."
 bild: /uploads/news/weihnachtsbaumverkauf-des-ahrweiler-bc-ein-voller-erfolg-und-ein-starkes-zeichen-gelebter-vereinsgemeinschaft.webp
 autor: Ahrweiler BC
 ---

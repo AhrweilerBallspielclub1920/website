@@ -6,7 +6,7 @@ trainer:
   - { name: Wolfgang Schäfer, rolle: Ansprechpartner }
   - { name: Wolfgang Keller, rolle: Ansprechpartner }
 training:
-  - { tag: Donnerstag, zeit: "19:00" }
-ort: Ahrstadion
+  - { tag: Montag, zeit: "20:00–21:30" }
+ort: Apollinarisstadion
 kontakt: wolfgang.schaefer@ahrweilerbc.com
 ---
