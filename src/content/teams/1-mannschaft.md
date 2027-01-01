@@ -10,7 +10,6 @@ trainer:
   - { name: Muris Susa, rolle: Co-Trainer }
   - { name: Michael Berg, rolle: Torwarttrainer }
   - { name: Jonny Susa, rolle: Sportlicher Leiter }
-  - { name: Ralf Zimmermann, rolle: Teamkoordinator }
   - { name: Michael Lorca, rolle: Abteilungsleiter Senioren }
 training:
   - { tag: Dienstag }
