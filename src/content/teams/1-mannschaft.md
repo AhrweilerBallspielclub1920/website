@@ -3,6 +3,7 @@ name: 1. Mannschaft
 gruppe: 1-mannschaft
 liga: Oberliga Rheinland-Pfalz/Saar
 reihenfolge: 1
+bild: /uploads/mannschaftsfoto-1-mannschaft.webp
 trainer:
   - { name: Christopher Theisen, rolle: Trainer }
   - { name: Roger Stoffels, rolle: Co-Trainer }
